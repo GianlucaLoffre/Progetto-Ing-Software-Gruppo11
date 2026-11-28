@@ -1,7 +1,7 @@
 package it.unisa.ingsoft.prenotazioni.controller;
 
 import it.unisa.ingsoft.prenotazioni.model.Aula;
-import it.unisa.ingsoft.prenotazioni.model.Dotazione;
+import it.unisa.ingsoft.prenotazioni.model.Dotazioni;
 import it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento;
 import it.unisa.ingsoft.prenotazioni.model.StatoAula;
 
