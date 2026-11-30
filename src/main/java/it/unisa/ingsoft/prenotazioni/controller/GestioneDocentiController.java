@@ -2,49 +2,25 @@ package it.unisa.ingsoft.prenotazioni.controller;
 
 import it.unisa.ingsoft.prenotazioni.model.Docente;
 import it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento;
+import it.unisa.ingsoft.prenotazioni.view.GestioneDocentiView;
 
 import javafx.event.ActionEvent;
-import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
 
 public class GestioneDocentiController {
 
-    private ServizioDipartimento modello;
+    private final ServizioDipartimento modello;
+    private final GestioneDocentiView vista;
 
-    private BorderPane view;
-
-    private TableView<Docente> tabellaDocenti;
-    private TableColumn<Docente, String> colonnaEmail;
-    private TableColumn<Docente, String> colonnaCognome;
-    private TableColumn<Docente, String> colonnaNome;
-
-    private TextField emailField;
-    private TextField cognomeField;
-    private TextField nomeField;
-    private TextField filtroField;
-
-    private Button inserisciButton;
-    private Button modificaButton;
-    private Button eliminaButton;
-    private Button pulisciButton;
-
-    public GestioneDocentiController(ServizioDipartimento modello) {
+    public GestioneDocentiController(ServizioDipartimento modello, GestioneDocentiView vista) {
         this.modello = modello;
+        this.vista = vista;
     }
 
-    public Parent getView() {
-        return view;
+    public GestioneDocentiView getVista() {
+        return vista;
     }
 
-    public void setModello(ServizioDipartimento modello) {
-        this.modello = modello;
-    }
-
-    private void initUI() {
+    public void initController() {
     }
 
     private void setupEventHandlers() {
