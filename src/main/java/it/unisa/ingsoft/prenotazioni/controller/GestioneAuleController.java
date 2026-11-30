@@ -6,20 +6,37 @@ import it.unisa.ingsoft.prenotazioni.view.GestioneAuleView;
 
 import javafx.event.ActionEvent;
 
+/**
+ * @brief Controller responsabile della gestione degli eventi e del coordinamento
+ *        tra la vista GestioneAuleView e il modello ServizioDipartimento.
+ */
 public class GestioneAuleController {
 
     private final ServizioDipartimento modello;
     private final GestioneAuleView vista;
 
+    /**
+     * @brief Costruisce una nuova istanza di GestioneAuleController collegando modello e vista.
+     * @param modello Interfaccia del modello applicativo per le operazioni sulle aule.
+     * @param vista Vista grafica dedicata alla gestione delle aule.
+     */
     public GestioneAuleController(ServizioDipartimento modello, GestioneAuleView vista) {
         this.modello = modello;
         this.vista = vista;
     }
 
+    /**
+     * @brief Restituisce la vista associata a questo controller.
+     * @return Istanza di GestioneAuleView gestita dal controller.
+     */
     public GestioneAuleView getVista() {
         return vista;
     }
 
+    /**
+     * @brief Inizializza il controller collegando i gestori degli eventi ai componenti della vista
+     *        e caricando i dati iniziali nella tabella.
+     */
     public void initController() {
     }
 
