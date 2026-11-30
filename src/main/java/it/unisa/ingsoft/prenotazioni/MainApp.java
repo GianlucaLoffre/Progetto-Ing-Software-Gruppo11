@@ -6,7 +6,6 @@ import it.unisa.ingsoft.prenotazioni.controller.PrenotazioniController;
 import it.unisa.ingsoft.prenotazioni.model.ArchivioDAO;
 import it.unisa.ingsoft.prenotazioni.model.GestorePrenotazioni;
 import it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento;
-import it.unisa.ingsoft.prenotazioni.model.ArchivioDAO;
 import it.unisa.ingsoft.prenotazioni.persistence.GestoreArchivio;
 import it.unisa.ingsoft.prenotazioni.view.GestioneAuleView;
 import it.unisa.ingsoft.prenotazioni.view.GestioneDocentiView;

@@ -1,10 +1,8 @@
 package it.unisa.ingsoft.prenotazioni.controller;
 
-import it.unisa.ingsoft.prenotazioni.model.Aula;
 import it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento;
 import it.unisa.ingsoft.prenotazioni.view.PrenotazioniView;
-import java.io.File;
-import java.time.LocalDate;
+
 import javafx.event.ActionEvent;
 
 public class PrenotazioniController {
