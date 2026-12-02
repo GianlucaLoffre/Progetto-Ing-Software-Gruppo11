@@ -1,0 +1,28 @@
+var classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni =
+[
+    [ "GestorePrenotazioni", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#ab702665dc48afc09245de37f80fbf996", null ],
+    [ "aggiungiAula", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a8632d0ee4a3307e7078a6546639d8cb4", null ],
+    [ "aggiungiDocente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#aa68d8342eddadf01d504194b4123fc13", null ],
+    [ "caricaDati", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#ac720b85c33070b290263cf7b8c11b6df", null ],
+    [ "cercaAulaPerCodice", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a9fea68dc9f5ab2c8d570e3bedaf2fcab", null ],
+    [ "cercaAuleDisponibili", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a3d3fd997828ad9d3bcfb2a4c4cb612df", null ],
+    [ "cercaDocentePerEmail", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a7529d8b6fd72f59e721d5dee03e82f27", null ],
+    [ "eliminaAula", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a4093a18c13f2c3c649735a17c0a3e8af", null ],
+    [ "eliminaDocente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#af2e6d7eafa4b55ee1bd2b2a68db80630", null ],
+    [ "eliminaPrenotazione", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#ac6cf36644d1ff47cb9624464406fde2c", null ],
+    [ "eliminaPrenotazioniFutureSerie", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a1e5683f97a8fc30665952843c62e76d5", null ],
+    [ "eliminaSeriePrenotazioni", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a0c9194e4294e24e4a1034cf01daf47be", null ],
+    [ "esportaOrarioSettimanale", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#aa9bcda70afbef3e3514d1e4b629766cd", null ],
+    [ "filtraAulePerNome", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a429c1a5b9997f368d87c76b4fd915215", null ],
+    [ "filtraDocentiPerNominativo", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#ac977bd9b156c283ffbd2feb05789efd2", null ],
+    [ "filtraPrenotazioni", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a83f12344ab10d5daf71d48feb9ab9f97", null ],
+    [ "getAule", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#aadcba7c5aed0ef1d2497e6f59701c7e6", null ],
+    [ "getDocenti", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a96f0b452afecdebff8cb5fa45cc3586d", null ],
+    [ "getPrenotazioni", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a7013db4e14a791c561f16bab83e3e12e", null ],
+    [ "inserisciPrenotazioneRicorrente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a09fca0ccecb8fbebd7f8fde0798e97c3", null ],
+    [ "inserisciPrenotazioneSingola", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a133c9a0b4946bd7e2968bf2e565c2340", null ],
+    [ "modificaAula", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#ae0dc1f32b3bcd9caeb5dc4743f65fa4d", null ],
+    [ "modificaDocente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#aca616d33fa266ae247e26271a34d16d2", null ],
+    [ "salvaDati", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#a12bf8caba684896f638caa2c9566d10b", null ],
+    [ "verificaSovrapposizione", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_gestore_prenotazioni.html#abfab7906f96608bca13759f380a1e778", null ]
+];

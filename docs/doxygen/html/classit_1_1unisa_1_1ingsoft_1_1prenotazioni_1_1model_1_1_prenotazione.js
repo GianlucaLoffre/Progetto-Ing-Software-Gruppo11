@@ -1,0 +1,27 @@
+var classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione =
+[
+    [ "Prenotazione", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a9dc25444b920547360db6261be91f28a", null ],
+    [ "equals", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a46962375a1849b6d047c52a8b4207d59", null ],
+    [ "getAula", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ab5b05d8375f51f8ce3877f1b762a85b8", null ],
+    [ "getData", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a835c24a5c88dbf4e55dd9aee64a7d4ad", null ],
+    [ "getDocente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#aadb04333e6779e998484a1c03156b2ad", null ],
+    [ "getFasciaOraria", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a0adcfa91341abab8d68dc395667b4be8", null ],
+    [ "getId", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a9f3a0772f19f275b58d9f2bb496f79b2", null ],
+    [ "getIdSerie", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ac668bc15ce9dee1944e5461e7669dc60", null ],
+    [ "getOraFine", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#abcd1058ba2c36cf8f1abd680e428b29c", null ],
+    [ "getOraInizio", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ab1ee71ab194e6dfd90bbb26c25d93b9d", null ],
+    [ "getPartecipantiAttesi", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a444c46506b098251017fdad332885c9a", null ],
+    [ "getTipologia", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ae91a436f8e34fa1187e33b6474a85e28", null ],
+    [ "getTitolo", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a01780a8ce19387fd33f516539a4287b0", null ],
+    [ "hashCode", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a8ca703f959aabb0619dd458e2d1d3a1d", null ],
+    [ "isRicorrente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#adcc388000ce7f4a9211cbe8f94a1f767", null ],
+    [ "setAula", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#af4af6b382b0718d76389203a750dae71", null ],
+    [ "setDocente", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a0f205a25f8a198533eb0d58cd212be64", null ],
+    [ "setFasciaOraria", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a22c18019cfdbaec1d198b5346f016962", null ],
+    [ "setIdSerie", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#aee53e3d4f0f61ee2d55bc52cc9250ab8", null ],
+    [ "setPartecipantiAttesi", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ad850a690e0841842466236ca835e13c4", null ],
+    [ "setTipologia", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a33218710f375dc5a1b7d92b88e20df29", null ],
+    [ "setTitolo", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#aa147da3be8618fe24627c3355de63b47", null ],
+    [ "siSovrappone", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#ad7fb33f9875a4444dadb1bdeb60cd2ab", null ],
+    [ "toString", "classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html#a30bc6f6bcc97568e895cffcb05f555c9", null ]
+];

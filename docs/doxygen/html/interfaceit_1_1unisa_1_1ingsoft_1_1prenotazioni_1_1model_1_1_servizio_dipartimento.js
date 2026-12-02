@@ -1,0 +1,27 @@
+var interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento =
+[
+    [ "aggiungiAula", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a5b32e8c3d80ccf254ffa757d0aab6f86", null ],
+    [ "aggiungiDocente", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#ae67eb147daae5474198d5142e1db2056", null ],
+    [ "caricaDati", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#adfeb90fd03bb39dc9ae52e80bd648be4", null ],
+    [ "cercaAulaPerCodice", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#afc64d463ebae66c252ced30f34493ac5", null ],
+    [ "cercaAuleDisponibili", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#aac85485e5d1c852a217ca5ba6c0fd8af", null ],
+    [ "cercaDocentePerEmail", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#ac7a9498298340fa7d6a70d799f820dc2", null ],
+    [ "eliminaAula", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#ae35b286545723f17dea26ec6232fe18f", null ],
+    [ "eliminaDocente", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a2a78b859071b42fd4c7a1c9ca106d3c8", null ],
+    [ "eliminaPrenotazione", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a93cb32883d9c007ff9429425237aa980", null ],
+    [ "eliminaPrenotazioniFutureSerie", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a992e8ccd9bf5f4627d2b3c0785f140d2", null ],
+    [ "eliminaSeriePrenotazioni", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#acaef2203e56341e95113734adfc62221", null ],
+    [ "esportaOrarioSettimanale", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#ab5cd248ccba97340ea60f68aeb3580ec", null ],
+    [ "filtraAulePerNome", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a55fd9ad65dd837bd33714fd86f0a9272", null ],
+    [ "filtraDocentiPerNominativo", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a3faece9e4d6ddaa4d3c7a3cd1a6eb959", null ],
+    [ "filtraPrenotazioni", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a0c8e92e8d8b01fbaebb4761e43984639", null ],
+    [ "getAule", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#aaa7d2aa93de0f4a5be22439ebcf1dad3", null ],
+    [ "getDocenti", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#abbf7a72c821620b8bb24d4c5033ad988", null ],
+    [ "getPrenotazioni", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a0520756a5b59642c16b9f6dc32ebb4a8", null ],
+    [ "inserisciPrenotazioneRicorrente", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a7f0874f34af793edd2752111ecf3fd74", null ],
+    [ "inserisciPrenotazioneSingola", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a109b9be96b932cb7099841397c4ddb84", null ],
+    [ "modificaAula", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a849b6e8c5f6980f7ae2379b0c0b966d4", null ],
+    [ "modificaDocente", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a459fd5c9d320547f88a00f7b22711f5c", null ],
+    [ "salvaDati", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#aa7d37f6be6ed9f41aceab124034d58ac", null ],
+    [ "verificaSovrapposizione", "interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a3192d9b1c99d8d5ceb7a6565b9355152", null ]
+];
