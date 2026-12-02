@@ -3,7 +3,7 @@
  * @brief Entità di dominio che modella un'aula dipartimentale.
  *
  * Rappresenta un'aula fisica con codice univoco, denominazione, ubicazione (edificio e piano),
- * capienza massima di posti a sedere, stato operativo (agibile o in manutenzione) e
+ * capienza massima di posti a sedere, stato operativo (disponibile o in manutenzione) e
  * insieme di dotazioni tecnologiche disponibili (proiettore, LIM, postazione docente, ecc.).
  * Implementa {@link java.io.Serializable} per consentire la persistenza binaria su disco.
  *

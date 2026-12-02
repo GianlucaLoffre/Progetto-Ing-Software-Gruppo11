@@ -3,8 +3,8 @@
  * @brief Controller architetturale (Controller) per la gestione delle prenotazioni delle aule.
  *
  * Questa classe realizza il ruolo di Controller nel pattern architetturale MVC per i casi d'uso
- * principali legati alle prenotazioni (UC3 Inserimento Prenotazione Singola, UC4 Inserimento
- * Prenotazione Ricorrente, UC5 Cancellazione Prenotazione, UC6 Esportazione Orario Settimanale).
+ * principali legati alle prenotazioni (UC4 Inserimento Prenotazione Singola, UC5 Inserimento
+ * Prenotazione Ricorrente, UC7 Cancellazione Prenotazione, UC8 Esportazione Orario Settimanale).
  * È responsabile di coordinare l'interazione tra la {@link it.unisa.ingsoft.prenotazioni.view.PrenotazioniView}
  * e il modello {@link it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento}, validando gli input
  * (orari 08:30-18:30, capienza, vincoli temporali), gestendo i dialoghi modali per le cancellazioni

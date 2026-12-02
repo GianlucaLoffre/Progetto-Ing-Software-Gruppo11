@@ -131,7 +131,7 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      * @brief Ricerca le aule disponibili che risultano agibili, prive di sovrapposizioni e con capienza idonea.
      *
      * Seleziona tutte le aule che soddisfano contemporaneamente i seguenti requisiti:
-     * - stato operativo AGIBILE;
+     * - stato operativo DISPONIBILE;
      * - capienza maggiore o uguale a quella minima richiesta;
      * - nessuna prenotazione attiva concomitante nell'intervallo specificato da fasciaOraria.
      *
