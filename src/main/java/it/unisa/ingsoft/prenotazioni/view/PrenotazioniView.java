@@ -49,11 +49,7 @@ public class PrenotazioniView {
     private TableColumn<Prenotazione, Integer> colonnaPartecipanti;
     private TableColumn<Prenotazione, String> colonnaSerie;
 
-    private TableView<Aula> tabellaAuleDisponibili;
-    private TableColumn<Aula, String> colonnaDisponibileNome;
-    private TableColumn<Aula, Integer> colonnaDisponibileCapienza;
-    private TableColumn<Aula, String> colonnaDisponibileDotazioni;
-
+    private ComboBox<Aula> aulaComboBox;
     private DatePicker dataRicercaPicker;
     private ComboBox<LocalTime> oraInizioRicercaComboBox;
     private ComboBox<LocalTime> oraFineRicercaComboBox;
@@ -109,12 +105,12 @@ public class PrenotazioniView {
     }
 
     /**
-     * @brief Restituisce la tabella che visualizza le aule risultate disponibili dalla ricerca.
+     * @brief Restituisce il menu a tendina per la selezione dell'aula disponibile.
      *
-     * @return Controllo TableView associato agli oggetti Aula disponibili.
+     * @return Controllo ComboBox associato agli oggetti Aula disponibili.
      */
-    public TableView<Aula> getTabellaAuleDisponibili() {
-        return tabellaAuleDisponibili;
+    public ComboBox<Aula> getAulaComboBox() {
+        return aulaComboBox;
     }
 
     /**
