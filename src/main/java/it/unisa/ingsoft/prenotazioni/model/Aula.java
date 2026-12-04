@@ -214,7 +214,7 @@ public class Aula implements Serializable {
     /**
      * @brief Verifica se l'aula è attualmente agibile per ospitare prenotazioni ed eventi.
      *
-     * Un'aula è considerata agibile se e solo se il suo stato corrisponde a {@link StatoAula#AGIBILE}.
+     * Un'aula è considerata agibile se e solo se il suo stato corrisponde a {@link StatoAula#DISPONIBILE}.
      *
      * @return true se l'aula è agibile, false se risulta in manutenzione o non disponibile.
      */
