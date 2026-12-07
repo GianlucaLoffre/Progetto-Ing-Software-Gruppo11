@@ -17,17 +17,74 @@ import it.unisa.ingsoft.prenotazioni.model.Aula;
 import it.unisa.ingsoft.prenotazioni.model.Docente;
 import it.unisa.ingsoft.prenotazioni.model.Prenotazione;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 public class GestoreArchivio implements ArchivioDAO {
+
+    /**
+     * @brief Nome predefinito del file binario di archivio.
+     */
+    private static final String FILE_ARCHIVIO_DEFAULT = "archivio_prenotazioni.dat";
+
+    /**
+     * @brief Suffisso del file temporaneo usato per garantire un salvataggio sicuro.
+     */
+    private static final String SUFFISSO_TEMP = ".tmp";
+
+    /**
+     * @brief Numero di giorni inclusi nel prospetto settimanale (da lunedì a domenica).
+     */
+    private static final int GIORNI_SETTIMANA = 7;
+
+    private static final String[] NOMI_GIORNI = {
+            "LUNEDI", "MARTEDI", "MERCOLEDI", "GIOVEDI", "VENERDI", "SABATO", "DOMENICA"
+    };
+
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final String SEPARATORE_DOPPIO =
+            "================================================================================";
+    private static final String SEPARATORE_SINGOLO =
+            "--------------------------------------------------------------------------------";
 
     /**
      * @brief File fisico su disco impiegato come archivio persistente dei dati.
      */
     private final File fileArchivio;
+
+    /**
+     * @brief Struttura interna di supporto per raggruppare i dati letti dall'archivio binario.
+     */
+    private static class ContenutoArchivio {
+        final List<Aula> aule;
+        final List<Docente> docenti;
+        final List<Prenotazione> prenotazioni;
+
+        ContenutoArchivio(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) {
+            this.aule = aule;
+            this.docenti = docenti;
+            this.prenotazioni = prenotazioni;
+        }
+    }
 
     /**
      * @brief Costruttore di default.
@@ -36,7 +93,7 @@ public class GestoreArchivio implements ArchivioDAO {
      * al file locale "archivio_prenotazioni.dat".
      */
     public GestoreArchivio() {
-        this.fileArchivio = new File("archivio_prenotazioni.dat");
+        this.fileArchivio = new File(FILE_ARCHIVIO_DEFAULT);
     }
 
     /**
@@ -47,7 +104,7 @@ public class GestoreArchivio implements ArchivioDAO {
      * @param[in] fileArchivio Oggetto {@link File} rappresentante il file fisico dell'archivio.
      */
     public GestoreArchivio(File fileArchivio) {
-        this.fileArchivio = fileArchivio;
+        this.fileArchivio = Objects.requireNonNull(fileArchivio, "Il file di archivio non può essere nullo.");
     }
 
     /**
@@ -56,7 +113,11 @@ public class GestoreArchivio implements ArchivioDAO {
      * @param[in] percorsoFile Stringa indicante il percorso relativo o assoluto del file di salvataggio.
      */
     public GestoreArchivio(String percorsoFile) {
-        this.fileArchivio = new File(percorsoFile);
+        Objects.requireNonNull(percorsoFile, "Il percorso del file non può essere nullo.");
+        if (percorsoFile.isBlank()) {
+            throw new IllegalArgumentException("Il percorso del file non può essere vuoto.");
+        }
+        this.fileArchivio = new File(percorsoFile.trim());
     }
 
     /**
@@ -81,6 +142,25 @@ public class GestoreArchivio implements ArchivioDAO {
      */
     @Override
     public void salvaDati(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) throws IOException {
+        Objects.requireNonNull(aule, "La lista delle aule non può essere nulla.");
+        Objects.requireNonNull(docenti, "La lista dei docenti non può essere nulla.");
+        Objects.requireNonNull(prenotazioni, "La lista delle prenotazioni non può essere nulla.");
+
+        assicuraCartellaEsistente(fileArchivio);
+
+        File fileTemporaneo = new File(fileArchivio.getAbsolutePath() + SUFFISSO_TEMP);
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(
+                new BufferedOutputStream(new FileOutputStream(fileTemporaneo)))) {
+            oos.writeObject(new ArrayList<>(aule));
+            oos.writeObject(new ArrayList<>(docenti));
+            oos.writeObject(new ArrayList<>(prenotazioni));
+        } catch (IOException e) {
+            fileTemporaneo.delete();
+            throw e;
+        }
+
+        Files.move(fileTemporaneo.toPath(), fileArchivio.toPath(), StandardCopyOption.REPLACE_EXISTING);
     }
 
     /**
@@ -95,7 +175,8 @@ public class GestoreArchivio implements ArchivioDAO {
      */
     @Override
     public List<Aula> caricaAule() throws IOException, ClassNotFoundException {
-        return null;
+        ContenutoArchivio contenuto = leggiArchivio();
+        return (contenuto == null) ? new ArrayList<>() : contenuto.aule;
     }
 
     /**
@@ -110,7 +191,8 @@ public class GestoreArchivio implements ArchivioDAO {
      */
     @Override
     public List<Docente> caricaDocenti() throws IOException, ClassNotFoundException {
-        return null;
+        ContenutoArchivio contenuto = leggiArchivio();
+        return (contenuto == null) ? new ArrayList<>() : contenuto.docenti;
     }
 
     /**
@@ -125,7 +207,8 @@ public class GestoreArchivio implements ArchivioDAO {
      */
     @Override
     public List<Prenotazione> caricaPrenotazioni() throws IOException, ClassNotFoundException {
-        return null;
+        ContenutoArchivio contenuto = leggiArchivio();
+        return (contenuto == null) ? new ArrayList<>() : contenuto.prenotazioni;
     }
 
     /**
@@ -147,6 +230,52 @@ public class GestoreArchivio implements ArchivioDAO {
     public void esportaOrarioSettimanale(Aula aula, LocalDate lunediSettimana,
                                          List<Prenotazione> prenotazioniSettimana,
                                          File fileDestinazione) throws IOException {
+        Objects.requireNonNull(aula, "L'aula non può essere nulla.");
+        Objects.requireNonNull(lunediSettimana, "La data del lunedì non può essere nulla.");
+        Objects.requireNonNull(prenotazioniSettimana, "La lista delle prenotazioni non può essere nulla.");
+        Objects.requireNonNull(fileDestinazione, "Il file di destinazione non può essere nullo.");
+
+        if (lunediSettimana.getDayOfWeek() != DayOfWeek.MONDAY) {
+            throw new IllegalArgumentException("La data di inizio settimana deve essere un lunedì.");
+        }
+
+        scriviTestoOrario(fileDestinazione, aula, lunediSettimana, prenotazioniSettimana);
+    }
+
+    /**
+     * @brief Legge e deserializza in un'unica operazione le tre liste salvate nell'archivio binario.
+     *
+     * @return Un oggetto {@link ContenutoArchivio} con i dati caricati, oppure null se il file non esiste ancora.
+     * @throws IOException Se il file è illeggibile o ha un formato non valido.
+     * @throws ClassNotFoundException Se una classe serializzata non viene trovata.
+     */
+    @SuppressWarnings("unchecked")
+    private ContenutoArchivio leggiArchivio() throws IOException, ClassNotFoundException {
+        if (!fileArchivio.exists()) {
+            return null;
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream(fileArchivio)))) {
+            List<Aula> aule = (List<Aula>) ois.readObject();
+            List<Docente> docenti = (List<Docente>) ois.readObject();
+            List<Prenotazione> prenotazioni = (List<Prenotazione>) ois.readObject();
+            return new ContenutoArchivio(aule, docenti, prenotazioni);
+        } catch (ClassCastException e) {
+            throw new IOException("Il formato del file di archivio è corrotto o non valido.", e);
+        }
+    }
+
+    /**
+     * @brief Verifica l'esistenza della directory padre del file e la crea se mancante.
+     *
+     * @param[in] file Il file di destinazione.
+     * @throws IOException Se la creazione della directory fallisce.
+     */
+    private void assicuraCartellaEsistente(File file) throws IOException {
+        File cartellaPadre = file.getParentFile();
+        if (cartellaPadre != null && !cartellaPadre.exists() && !cartellaPadre.mkdirs()) {
+            throw new IOException("Impossibile creare la cartella di destinazione: " + cartellaPadre.getPath());
+        }
     }
 
     /**
@@ -155,9 +284,74 @@ public class GestoreArchivio implements ArchivioDAO {
      * @param[in] file Il puntatore al file su disco.
      * @param[in] aula L'aula di riferimento.
      * @param[in] lunedi Il lunedì iniziale della settimana.
-     * @param[in] prenotazioni L'elenco ordinato delle prenotazioni della settimana.
+     * @param[in] prenotazioni L'elenco delle prenotazioni della settimana.
      * @throws IOException In caso di fallimento delle operazioni di stream I/O.
      */
-    private void scriviTestoOrario(File file, Aula aula, LocalDate lunedi, List<Prenotazione> prenotazioni) throws IOException {
+    private void scriviTestoOrario(File file, Aula aula, LocalDate lunedi,
+                                   List<Prenotazione> prenotazioni) throws IOException {
+        assicuraCartellaEsistente(file);
+        LocalDate domenica = lunedi.plusDays(GIORNI_SETTIMANA - 1L);
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, StandardCharsets.UTF_8))) {
+            scriviRiga(writer, SEPARATORE_DOPPIO);
+            scriviRiga(writer, "PROSPETTO ORARIO SETTIMANALE AULA");
+            scriviRiga(writer, SEPARATORE_DOPPIO);
+            scriviRiga(writer, "Aula:       " + aula.getNome() + " (" + aula.getCodiceIdentificativo() + ")");
+            scriviRiga(writer, "Ubicazione: Edificio " + aula.getEdificio() + " - Piano " + aula.getPiano());
+            scriviRiga(writer, "Capienza:   " + aula.getCapienza() + " posti");
+            scriviRiga(writer, "Stato:      " + aula.getStato());
+            scriviRiga(writer, "Settimana:  dal " + lunedi.format(FORMATO_DATA)
+                    + " al " + domenica.format(FORMATO_DATA));
+            scriviRiga(writer, SEPARATORE_DOPPIO);
+            writer.newLine();
+
+            for (int i = 0; i < GIORNI_SETTIMANA; i++) {
+                LocalDate giornoCorrente = lunedi.plusDays(i);
+                scriviRiga(writer, NOMI_GIORNI[i] + " " + giornoCorrente.format(FORMATO_DATA));
+                scriviRiga(writer, SEPARATORE_SINGOLO);
+
+                List<Prenotazione> impegniGiorno = new ArrayList<>();
+                for (Prenotazione p : prenotazioni) {
+                    if (p.getData().equals(giornoCorrente)) {
+                        impegniGiorno.add(p);
+                    }
+                }
+                impegniGiorno.sort(Comparator.comparing(Prenotazione::getOraInizio));
+
+                if (impegniGiorno.isEmpty()) {
+                    scriviRiga(writer, "  Nessuna attività programmata.");
+                } else {
+                    for (Prenotazione p : impegniGiorno) {
+                        String riga = "  " + p.getOraInizio().format(FORMATO_ORA)
+                                + " - " + p.getOraFine().format(FORMATO_ORA)
+                                + " | [" + p.getTipologia() + "] " + p.getTitolo()
+                                + " - Docente: " + p.getDocente().getNominativoCompleto();
+
+                        if (p.getPartecipantiAttesi() != null) {
+                            riga += " (Partecipanti: " + p.getPartecipantiAttesi() + ")";
+                        }
+                        if (p.isRicorrente()) {
+                            riga += " [Ricorrente]";
+                        }
+                        scriviRiga(writer, riga);
+                    }
+                }
+                writer.newLine();
+            }
+
+            scriviRiga(writer, SEPARATORE_DOPPIO);
+        }
+    }
+
+    /**
+     * @brief Scrive una singola riga di testo seguita da un ritorno a capo sul BufferedWriter.
+     *
+     * @param[in] writer Lo stream di scrittura bufferizzato.
+     * @param[in] testo Il contenuto della riga da scrivere.
+     * @throws IOException In caso di errore di scrittura.
+     */
+    private void scriviRiga(BufferedWriter writer, String testo) throws IOException {
+        writer.write(testo);
+        writer.newLine();
     }
 }
