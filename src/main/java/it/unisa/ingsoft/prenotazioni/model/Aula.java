@@ -13,6 +13,10 @@
 package it.unisa.ingsoft.prenotazioni.model;
 
 import java.io.Serializable;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 
 public class Aula implements Serializable {
@@ -45,7 +49,7 @@ public class Aula implements Serializable {
     private int capienza;
 
     /**
-     * @brief Stato operativo corrente dell'aula (es. AGIBILE, MANUTENZIONE).
+     * @brief Stato operativo corrente dell'aula (es. DISPONIBILE, IN_MANUTENZIONE).
      */
     private StatoAula stato;
 
@@ -73,13 +77,31 @@ public class Aula implements Serializable {
      */
     public Aula(String codiceIdentificativo, String nome, String edificio, int piano,
                 int capienza, StatoAula stato, Set<Dotazioni> dotazioni) {
-        this.codiceIdentificativo = codiceIdentificativo;
-        this.nome = nome;
-        this.edificio = edificio;
+        Objects.requireNonNull(codiceIdentificativo, "Il codice identificativo non può essere nullo.");
+        Objects.requireNonNull(nome, "Il nome dell'aula non può essere nullo.");
+        Objects.requireNonNull(edificio, "L'edificio non può essere nullo.");
+        Objects.requireNonNull(stato, "Lo stato dell'aula non può essere nullo.");
+
+        if (codiceIdentificativo.isBlank()) {
+            throw new IllegalArgumentException("Il codice identificativo non può essere vuoto.");
+        }
+        if (nome.isBlank()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        if (edificio.isBlank()) {
+            throw new IllegalArgumentException("L'edificio non può essere vuoto.");
+        }
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza deve essere maggiore di zero.");
+        }
+
+        this.codiceIdentificativo = codiceIdentificativo.trim();
+        this.nome = nome.trim();
+        this.edificio = edificio.trim();
         this.piano = piano;
         this.capienza = capienza;
         this.stato = stato;
-        this.dotazioni = dotazioni;
+        this.dotazioni = (dotazioni == null) ? new HashSet<>() : new HashSet<>(dotazioni);
     }
 
     /**
@@ -103,7 +125,11 @@ public class Aula implements Serializable {
      * @param[in] nome Nuova denominazione (non nulla e non vuota).
      */
     public void setNome(String nome) {
-        this.nome = nome;
+        Objects.requireNonNull(nome, "Il nome dell'aula non può essere nullo.");
+        if (nome.isBlank()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -119,7 +145,11 @@ public class Aula implements Serializable {
      * @param[in] edificio Nuova indicazione dell'edificio.
      */
     public void setEdificio(String edificio) {
-        this.edificio = edificio;
+        Objects.requireNonNull(edificio, "L'edificio non può essere nullo.");
+        if (edificio.isBlank()) {
+            throw new IllegalArgumentException("L'edificio non può essere vuoto.");
+        }
+        this.edificio = edificio.trim();
     }
 
     /**
@@ -153,6 +183,9 @@ public class Aula implements Serializable {
      * @throws IllegalArgumentException Se capienza <= 0.
      */
     public void setCapienza(int capienza) {
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza deve essere maggiore di zero.");
+        }
         this.capienza = capienza;
     }
 
@@ -169,15 +202,16 @@ public class Aula implements Serializable {
      * @param[in] stato Nuovo stato da assegnare (non nullo).
      */
     public void setStato(StatoAula stato) {
+        Objects.requireNonNull(stato, "Lo stato dell'aula non può essere nullo.");
         this.stato = stato;
     }
 
     /**
      * @brief Restituisce l'insieme delle dotazioni tecnologiche dell'aula.
-     * @return {@link Set} di valori di tipo {@link Dotazioni}.
+     * @return {@link Set} non modificabile di valori di tipo {@link Dotazioni}.
      */
     public Set<Dotazioni> getDotazioni() {
-        return dotazioni;
+        return Collections.unmodifiableSet(dotazioni);
     }
 
     /**
@@ -185,7 +219,7 @@ public class Aula implements Serializable {
      * @param[in] dotazioni Nuovo insieme di dotazioni.
      */
     public void setDotazioni(Set<Dotazioni> dotazioni) {
-        this.dotazioni = dotazioni;
+        this.dotazioni = (dotazioni == null) ? new HashSet<>() : new HashSet<>(dotazioni);
     }
 
     /**
@@ -198,7 +232,8 @@ public class Aula implements Serializable {
      * @return true se l'insieme non conteneva già la dotazione specificata, false altrimenti.
      */
     public boolean aggiungiDotazione(Dotazioni dotazione) {
-        return false;
+        Objects.requireNonNull(dotazione, "La dotazione non può essere nulla.");
+        return this.dotazioni.add(dotazione);
     }
 
     /**
@@ -208,7 +243,7 @@ public class Aula implements Serializable {
      * @return true se la dotazione era presente ed è stata rimossa con successo, false altrimenti.
      */
     public boolean rimuoviDotazione(Dotazioni dotazione) {
-        return false;
+        return this.dotazioni.remove(dotazione);
     }
 
     /**
@@ -219,7 +254,7 @@ public class Aula implements Serializable {
      * @return true se l'aula è agibile, false se risulta in manutenzione o non disponibile.
      */
     public boolean isAgibile() {
-        return false;
+        return this.stato == StatoAula.DISPONIBILE;
     }
 
     /**
@@ -232,7 +267,14 @@ public class Aula implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Aula altra = (Aula) o;
+        return codiceIdentificativo.equalsIgnoreCase(altra.codiceIdentificativo);
     }
 
     /**
@@ -242,7 +284,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(codiceIdentificativo.toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -252,6 +294,6 @@ public class Aula implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+        return nome + " (" + codiceIdentificativo + ") - " + edificio + " [" + capienza + " posti]";
     }
 }

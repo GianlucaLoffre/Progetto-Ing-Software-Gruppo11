@@ -15,10 +15,25 @@ package it.unisa.ingsoft.prenotazioni.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 public class FasciaOraria implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
+    /**
+     * @brief Orario minimo consentito per l'inizio di una fascia oraria (08:30).
+     */
+    public static final LocalTime ORA_APERTURA = LocalTime.of(8, 30);
+
+    /**
+     * @brief Orario massimo consentito per la fine di una fascia oraria (18:30).
+     */
+    public static final LocalTime ORA_CHIUSURA = LocalTime.of(18, 30);
+
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
 
     /**
      * @brief Data solare in cui è programmata la fascia oraria.
@@ -51,6 +66,19 @@ public class FasciaOraria implements Serializable {
      * @throws IllegalArgumentException Se gli orari non rispettano la finestra 08:30-18:30 o se oraFine <= oraInizio.
      */
     public FasciaOraria(LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
+        Objects.requireNonNull(data, "La data non può essere nulla.");
+        Objects.requireNonNull(oraInizio, "L'orario di inizio non può essere nullo.");
+        Objects.requireNonNull(oraFine, "L'orario di fine non può essere nullo.");
+
+        if (oraInizio.isBefore(ORA_APERTURA) || oraFine.isAfter(ORA_CHIUSURA)) {
+            throw new IllegalArgumentException(
+                    "Gli orari devono essere compresi nella finestra 08:30 - 18:30.");
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new IllegalArgumentException(
+                    "L'orario di fine deve essere strettamente successivo all'orario di inizio.");
+        }
+
         this.data = data;
         this.oraInizio = oraInizio;
         this.oraFine = oraFine;
@@ -71,6 +99,7 @@ public class FasciaOraria implements Serializable {
      * @throws NullPointerException Se la data fornita è nulla.
      */
     public void setData(LocalDate data) {
+        Objects.requireNonNull(data, "La data non può essere nulla.");
         this.data = data;
     }
 
@@ -89,6 +118,10 @@ public class FasciaOraria implements Serializable {
      * @throws IllegalArgumentException Se l'orario non è valido o incompatibile con oraFine.
      */
     public void setOraInizio(LocalTime oraInizio) {
+        if (oraInizio == null || oraInizio.isBefore(ORA_APERTURA) || !oraInizio.isBefore(this.oraFine)) {
+            throw new IllegalArgumentException(
+                    "L'orario di inizio deve essere >= 08:30 e strettamente antecedente all'orario di fine.");
+        }
         this.oraInizio = oraInizio;
     }
 
@@ -107,6 +140,10 @@ public class FasciaOraria implements Serializable {
      * @throws IllegalArgumentException Se l'orario non è valido o incompatibile con oraInizio.
      */
     public void setOraFine(LocalTime oraFine) {
+        if (oraFine == null || oraFine.isAfter(ORA_CHIUSURA) || !oraFine.isAfter(this.oraInizio)) {
+            throw new IllegalArgumentException(
+                    "L'orario di fine deve essere <= 18:30 e strettamente successivo all'orario di inizio.");
+        }
         this.oraFine = oraFine;
     }
 
@@ -127,7 +164,11 @@ public class FasciaOraria implements Serializable {
      * @throws NullPointerException Se l'oggetto altra passato come parametro è nullo.
      */
     public boolean siSovrappone(FasciaOraria altra) {
-        return false;
+        Objects.requireNonNull(altra, "La fascia oraria da confrontare non può essere nulla.");
+        if (!this.data.equals(altra.data)) {
+            return false;
+        }
+        return this.oraInizio.isBefore(altra.oraFine) && altra.oraInizio.isBefore(this.oraFine);
     }
 
     /**
@@ -141,7 +182,16 @@ public class FasciaOraria implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        FasciaOraria altra = (FasciaOraria) o;
+        return Objects.equals(data, altra.data)
+                && Objects.equals(oraInizio, altra.oraInizio)
+                && Objects.equals(oraFine, altra.oraFine);
     }
 
     /**
@@ -150,7 +200,7 @@ public class FasciaOraria implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(data, oraInizio, oraFine);
     }
 
     /**
@@ -159,6 +209,8 @@ public class FasciaOraria implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+        return data.format(FORMATO_DATA) + " ["
+                + oraInizio.format(FORMATO_ORA) + " - "
+                + oraFine.format(FORMATO_ORA) + "]";
     }
 }

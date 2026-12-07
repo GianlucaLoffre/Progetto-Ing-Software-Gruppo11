@@ -12,10 +12,20 @@
 package it.unisa.ingsoft.prenotazioni.model;
 
 import java.io.Serializable;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 public class Docente implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
+    /**
+     * @brief Espressione regolare per la validazione sintattica dell'indirizzo email.
+     */
+    private static final Pattern EMAIL_PATTERN = Pattern.compile(
+            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+    );
 
     /**
      * @brief Indirizzo email istituzionale univoco e immutabile del docente.
@@ -46,9 +56,27 @@ public class Docente implements Serializable {
      * @throws IllegalArgumentException Se email, cognome o nome sono stringhe vuote o se il formato email non è valido.
      */
     public Docente(String email, String cognome, String nome) {
-        this.email = email;
-        this.cognome = cognome;
-        this.nome = nome;
+        Objects.requireNonNull(email, "L'indirizzo email non può essere nullo.");
+        Objects.requireNonNull(cognome, "Il cognome non può essere nullo.");
+        Objects.requireNonNull(nome, "Il nome non può essere nullo.");
+
+        String emailPulita = email.trim();
+        String cognomePulito = cognome.trim();
+        String nomePulito = nome.trim();
+
+        if (emailPulita.isEmpty() || !EMAIL_PATTERN.matcher(emailPulita).matches()) {
+            throw new IllegalArgumentException("Formato indirizzo email non valido: " + email);
+        }
+        if (cognomePulito.isEmpty()) {
+            throw new IllegalArgumentException("Il cognome non può essere vuoto.");
+        }
+        if (nomePulito.isEmpty()) {
+            throw new IllegalArgumentException("Il nome non può essere vuoto.");
+        }
+
+        this.email = emailPulita;
+        this.cognome = cognomePulito;
+        this.nome = nomePulito;
     }
 
     /**
@@ -74,7 +102,10 @@ public class Docente implements Serializable {
      * @throws IllegalArgumentException Se il cognome è nullo o vuoto.
      */
     public void setCognome(String cognome) {
-        this.cognome = cognome;
+        if (cognome == null || cognome.isBlank()) {
+            throw new IllegalArgumentException("Il cognome non può essere nullo o vuoto.");
+        }
+        this.cognome = cognome.trim();
     }
 
     /**
@@ -92,7 +123,10 @@ public class Docente implements Serializable {
      * @throws IllegalArgumentException Se il nome è nullo o vuoto.
      */
     public void setNome(String nome) {
-        this.nome = nome;
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Il nome non può essere nullo o vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -105,7 +139,7 @@ public class Docente implements Serializable {
      * @return Stringa rappresentante il nominativo formattato.
      */
     public String getNominativoCompleto() {
-        return null;
+        return cognome + " " + nome;
     }
 
     /**
@@ -119,7 +153,14 @@ public class Docente implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Docente altro = (Docente) o;
+        return email.equalsIgnoreCase(altro.email);
     }
 
     /**
@@ -129,7 +170,7 @@ public class Docente implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(email.toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -141,6 +182,6 @@ public class Docente implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+        return getNominativoCompleto() + " (" + email + ")";
     }
 }

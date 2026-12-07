@@ -16,6 +16,7 @@ package it.unisa.ingsoft.prenotazioni.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 
 public class Prenotazione implements Serializable {
 
@@ -81,13 +82,31 @@ public class Prenotazione implements Serializable {
      */
     public Prenotazione(String id, FasciaOraria fasciaOraria, TipologiaAttivita tipologia,
                         String titolo, Integer partecipantiAttesi, Aula aula, Docente docente) {
-        this.id = id;
+        Objects.requireNonNull(id, "L'identificativo della prenotazione non può essere nullo.");
+        Objects.requireNonNull(fasciaOraria, "La fascia oraria non può essere nulla.");
+        Objects.requireNonNull(tipologia, "La tipologia di attività non può essere nulla.");
+        Objects.requireNonNull(titolo, "Il titolo della prenotazione non può essere nullo.");
+        Objects.requireNonNull(aula, "L'aula non può essere nulla.");
+        Objects.requireNonNull(docente, "Il docente non può essere nullo.");
+
+        if (id.isBlank()) {
+            throw new IllegalArgumentException("L'identificativo della prenotazione non può essere vuoto.");
+        }
+        if (titolo.isBlank()) {
+            throw new IllegalArgumentException("Il titolo della prenotazione non può essere vuoto.");
+        }
+        if (partecipantiAttesi != null && partecipantiAttesi <= 0) {
+            throw new IllegalArgumentException("Il numero di partecipanti attesi deve essere maggiore di zero.");
+        }
+
+        this.id = id.trim();
         this.fasciaOraria = fasciaOraria;
         this.tipologia = tipologia;
-        this.titolo = titolo;
+        this.titolo = titolo.trim();
         this.partecipantiAttesi = partecipantiAttesi;
         this.aula = aula;
         this.docente = docente;
+        this.idSerie = null;
     }
 
     /**
@@ -113,6 +132,7 @@ public class Prenotazione implements Serializable {
      * @throws NullPointerException Se la nuova fascia oraria è nulla.
      */
     public void setFasciaOraria(FasciaOraria fasciaOraria) {
+        Objects.requireNonNull(fasciaOraria, "La fascia oraria non può essere nulla.");
         this.fasciaOraria = fasciaOraria;
     }
 
@@ -121,7 +141,7 @@ public class Prenotazione implements Serializable {
      * @return Oggetto {@link LocalDate} ricavato dall'oggetto {@link FasciaOraria}.
      */
     public LocalDate getData() {
-        return null;
+        return fasciaOraria.getData();
     }
 
     /**
@@ -129,7 +149,7 @@ public class Prenotazione implements Serializable {
      * @return Oggetto {@link LocalTime} di inizio ricavato dall'oggetto {@link FasciaOraria}.
      */
     public LocalTime getOraInizio() {
-        return null;
+        return fasciaOraria.getOraInizio();
     }
 
     /**
@@ -137,7 +157,7 @@ public class Prenotazione implements Serializable {
      * @return Oggetto {@link LocalTime} di fine ricavato dall'oggetto {@link FasciaOraria}.
      */
     public LocalTime getOraFine() {
-        return null;
+        return fasciaOraria.getOraFine();
     }
 
     /**
@@ -153,6 +173,7 @@ public class Prenotazione implements Serializable {
      * @param[in] tipologia Nuova tipologia da impostare.
      */
     public void setTipologia(TipologiaAttivita tipologia) {
+        Objects.requireNonNull(tipologia, "La tipologia di attività non può essere nulla.");
         this.tipologia = tipologia;
     }
 
@@ -170,7 +191,11 @@ public class Prenotazione implements Serializable {
      * @param[in] titolo Nuovo titolo della prenotazione.
      */
     public void setTitolo(String titolo) {
-        this.titolo = titolo;
+        Objects.requireNonNull(titolo, "Il titolo della prenotazione non può essere nullo.");
+        if (titolo.isBlank()) {
+            throw new IllegalArgumentException("Il titolo della prenotazione non può essere vuoto.");
+        }
+        this.titolo = titolo.trim();
     }
 
     /**
@@ -187,6 +212,9 @@ public class Prenotazione implements Serializable {
      * @param[in] partecipantiAttesi Nuovo numero di partecipanti (può essere null).
      */
     public void setPartecipantiAttesi(Integer partecipantiAttesi) {
+        if (partecipantiAttesi != null && partecipantiAttesi <= 0) {
+            throw new IllegalArgumentException("Il numero di partecipanti attesi deve essere maggiore di zero.");
+        }
         this.partecipantiAttesi = partecipantiAttesi;
     }
 
@@ -203,6 +231,7 @@ public class Prenotazione implements Serializable {
      * @param[in] aula Nuova aula da associare (non nulla).
      */
     public void setAula(Aula aula) {
+        Objects.requireNonNull(aula, "L'aula non può essere nulla.");
         this.aula = aula;
     }
 
@@ -219,6 +248,7 @@ public class Prenotazione implements Serializable {
      * @param[in] docente Nuovo docente da associare (non nullo).
      */
     public void setDocente(Docente docente) {
+        Objects.requireNonNull(docente, "Il docente non può essere nullo.");
         this.docente = docente;
     }
 
@@ -235,7 +265,7 @@ public class Prenotazione implements Serializable {
      * @param[in] idSerie Identificativo della serie periodica.
      */
     public void setIdSerie(String idSerie) {
-        this.idSerie = idSerie;
+        this.idSerie = (idSerie == null || idSerie.isBlank()) ? null : idSerie.trim();
     }
 
     /**
@@ -246,7 +276,7 @@ public class Prenotazione implements Serializable {
      * @return true se la prenotazione fa parte di una serie periodica, false se è un'occorrenza singola.
      */
     public boolean isRicorrente() {
-        return false;
+        return idSerie != null && !idSerie.isBlank();
     }
 
     /**
@@ -260,7 +290,8 @@ public class Prenotazione implements Serializable {
      * @return true se sussiste sovrapposizione oraria, false altrimenti.
      */
     public boolean siSovrappone(FasciaOraria altraFascia) {
-        return false;
+        Objects.requireNonNull(altraFascia, "La fascia oraria da verificare non può essere nulla.");
+        return this.fasciaOraria.siSovrappone(altraFascia);
     }
 
     /**
@@ -273,7 +304,14 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Prenotazione altra = (Prenotazione) o;
+        return Objects.equals(id, altra.id);
     }
 
     /**
@@ -282,7 +320,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(id);
     }
 
     /**
@@ -291,6 +329,7 @@ public class Prenotazione implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+        return fasciaOraria + " | " + aula.getNome() + " (" + aula.getCodiceIdentificativo() + ") - "
+                + titolo + " [" + docente.getNominativoCompleto() + "]";
     }
 }

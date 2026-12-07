@@ -16,7 +16,14 @@ package it.unisa.ingsoft.prenotazioni.model;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class GestorePrenotazioni implements ServizioDipartimento {
 
@@ -50,7 +57,10 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      * @throws NullPointerException Se l'archivio fornito è nullo.
      */
     public GestorePrenotazioni(ArchivioDAO archivio) {
-        this.archivio = archivio;
+        this.archivio = Objects.requireNonNull(archivio, "L'archivio DAO non può essere nullo.");
+        this.aule = new ArrayList<>();
+        this.docenti = new ArrayList<>();
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -64,7 +74,13 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean aggiungiAula(Aula aula) {
-        return false;
+        Objects.requireNonNull(aula, "L'aula da aggiungere non può essere nulla.");
+        if (cercaAulaPerCodice(aula.getCodiceIdentificativo()) != null) {
+            return false;
+        }
+        aule.add(aula);
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
@@ -78,21 +94,43 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean modificaAula(Aula aula) {
-        return false;
+        Objects.requireNonNull(aula, "L'aula da modificare non può essere nulla.");
+        Aula esistente = cercaAulaPerCodice(aula.getCodiceIdentificativo());
+        if (esistente == null) {
+            return false;
+        }
+        esistente.setNome(aula.getNome());
+        esistente.setEdificio(aula.getEdificio());
+        esistente.setPiano(aula.getPiano());
+        esistente.setCapienza(aula.getCapienza());
+        esistente.setStato(aula.getStato());
+        esistente.setDotazioni(aula.getDotazioni());
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
      * @brief Rimuove un'aula dall'anagrafica dipartimentale.
      *
      * @pre Il codiceIdentificativo deve essere non nullo e corrispondere a un'aula censita.
-     * @post L'aula viene rimossa dall'elenco attivo; le prenotazioni pregresse vengono gestite o invalidate coerentemente.
+     * @post L'aula viene rimossa dall'elenco attivo; le prenotazioni associate vengono rimosse coerentemente.
      *
      * @param[in] codiceIdentificativo Il codice univoco dell'aula da rimuovere.
      * @return true se l'aula è stata eliminata, false se non è stata trovata.
      */
     @Override
     public boolean eliminaAula(String codiceIdentificativo) {
-        return false;
+        if (codiceIdentificativo == null || codiceIdentificativo.isBlank()) {
+            return false;
+        }
+        Aula daEliminare = cercaAulaPerCodice(codiceIdentificativo);
+        if (daEliminare == null) {
+            return false;
+        }
+        aule.remove(daEliminare);
+        prenotazioni.removeIf(p -> p.getAula().equals(daEliminare));
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
@@ -103,17 +141,26 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public Aula cercaAulaPerCodice(String codiceIdentificativo) {
+        if (codiceIdentificativo == null || codiceIdentificativo.isBlank()) {
+            return null;
+        }
+        String codicePulito = codiceIdentificativo.trim();
+        for (Aula aula : aule) {
+            if (aula.getCodiceIdentificativo().equalsIgnoreCase(codicePulito)) {
+                return aula;
+            }
+        }
         return null;
     }
 
     /**
      * @brief Restituisce l'elenco completo di tutte le aule censite.
      *
-     * @return Una lista di oggetti {@link Aula}.
+     * @return Una lista non modificabile di oggetti {@link Aula}.
      */
     @Override
     public List<Aula> getAule() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(aule));
     }
 
     /**
@@ -124,7 +171,13 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public List<Aula> filtraAulePerNome(String query) {
-        return null;
+        if (query == null || query.isBlank()) {
+            return getAule();
+        }
+        String q = query.trim().toLowerCase(Locale.ROOT);
+        return aule.stream()
+                .filter(a -> a.getNome().toLowerCase(Locale.ROOT).contains(q))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -143,7 +196,17 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public List<Aula> cercaAuleDisponibili(FasciaOraria fasciaOraria, int capienzaMinima) {
-        return null;
+        Objects.requireNonNull(fasciaOraria, "La fascia oraria non può essere nulla.");
+        if (capienzaMinima < 0) {
+            throw new IllegalArgumentException("La capienza minima non può essere negativa.");
+        }
+        return aule.stream()
+                .filter(Aula::isAgibile)
+                .filter(a -> a.getCapienza() >= capienzaMinima)
+                .filter(a -> !verificaSovrapposizione(a.getCodiceIdentificativo(), fasciaOraria, null))
+                .sorted(Comparator.comparingInt(Aula::getCapienza)
+                        .thenComparing(Aula::getNome, String.CASE_INSENSITIVE_ORDER))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -157,7 +220,13 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean aggiungiDocente(Docente docente) {
-        return false;
+        Objects.requireNonNull(docente, "Il docente da aggiungere non può essere nullo.");
+        if (cercaDocentePerEmail(docente.getEmail()) != null) {
+            return false;
+        }
+        docenti.add(docente);
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
@@ -171,7 +240,15 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean modificaDocente(Docente docente) {
-        return false;
+        Objects.requireNonNull(docente, "Il docente da modificare non può essere nullo.");
+        Docente esistente = cercaDocentePerEmail(docente.getEmail());
+        if (esistente == null) {
+            return false;
+        }
+        esistente.setCognome(docente.getCognome());
+        esistente.setNome(docente.getNome());
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
@@ -182,7 +259,17 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean eliminaDocente(String email) {
-        return false;
+        if (email == null || email.isBlank()) {
+            return false;
+        }
+        Docente daEliminare = cercaDocentePerEmail(email);
+        if (daEliminare == null) {
+            return false;
+        }
+        docenti.remove(daEliminare);
+        prenotazioni.removeIf(p -> p.getDocente().equals(daEliminare));
+        sincronizzaArchivio();
+        return true;
     }
 
     /**
@@ -193,17 +280,26 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public Docente cercaDocentePerEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return null;
+        }
+        String emailPulita = email.trim();
+        for (Docente docente : docenti) {
+            if (docente.getEmail().equalsIgnoreCase(emailPulita)) {
+                return docente;
+            }
+        }
         return null;
     }
 
     /**
      * @brief Restituisce l'elenco di tutti i docenti registrati.
      *
-     * @return Una lista di oggetti {@link Docente}.
+     * @return Una lista non modificabile di oggetti {@link Docente}.
      */
     @Override
     public List<Docente> getDocenti() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(docenti));
     }
 
     /**
@@ -214,7 +310,14 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public List<Docente> filtraDocentiPerNominativo(String query) {
-        return null;
+        if (query == null || query.isBlank()) {
+            return getDocenti();
+        }
+        String q = query.trim().toLowerCase(Locale.ROOT);
+        return docenti.stream()
+                .filter(d -> d.getNominativoCompleto().toLowerCase(Locale.ROOT).contains(q)
+                        || (d.getNome() + " " + d.getCognome()).toLowerCase(Locale.ROOT).contains(q))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -232,7 +335,26 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public Prenotazione inserisciPrenotazioneSingola(Prenotazione prenotazione) {
-        return null;
+        Objects.requireNonNull(prenotazione, "La prenotazione non può essere nulla.");
+
+        Aula aula = prenotazione.getAula();
+        if (!aula.isAgibile()) {
+            throw new IllegalStateException(
+                    "L'aula " + aula.getCodiceIdentificativo() + " non è attualmente agibile.");
+        }
+        if (verificaSovrapposizione(aula.getCodiceIdentificativo(), prenotazione.getFasciaOraria(), null)) {
+            throw new IllegalArgumentException(
+                    "L'aula " + aula.getCodiceIdentificativo() + " è già occupata nella fascia oraria indicata.");
+        }
+        if (verificaSovrapposizioneDocente(prenotazione.getDocente().getEmail(), prenotazione.getFasciaOraria(), null)) {
+            throw new IllegalArgumentException(
+                    "Il docente " + prenotazione.getDocente().getNominativoCompleto()
+                            + " ha già un impegno nella fascia oraria indicata.");
+        }
+
+        prenotazioni.add(prenotazione);
+        sincronizzaArchivio();
+        return prenotazione;
     }
 
     /**
@@ -248,11 +370,67 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      * @param[in] prenotazioneBase Modello della prima occorrenza (con orario, aula, docente e motivazione).
      * @param[in] dataFine Data limite fino alla quale ripetere la ricorrenza settimanale.
      * @return Lista di tutte le istanze di {@link Prenotazione} effettivamente create e registrate.
-     * @throws IllegalArgumentException Se dataFine precede la data iniziale o se si riscontrano conflitti insanabili.
+     * @throws IllegalArgumentException Se dataFine non è successiva alla data iniziale o se si riscontrano conflitti.
      */
     @Override
     public List<Prenotazione> inserisciPrenotazioneRicorrente(Prenotazione prenotazioneBase, LocalDate dataFine) {
-        return null;
+        Objects.requireNonNull(prenotazioneBase, "La prenotazione base non può essere nulla.");
+        Objects.requireNonNull(dataFine, "La data di fine ricorrenza non può essere nulla.");
+
+        LocalDate dataInizio = prenotazioneBase.getData();
+        if (!dataFine.isAfter(dataInizio)) {
+            throw new IllegalArgumentException(
+                    "La data di fine ricorrenza deve essere successiva alla data iniziale.");
+        }
+
+        Aula aula = prenotazioneBase.getAula();
+        if (!aula.isAgibile()) {
+            throw new IllegalStateException(
+                    "L'aula " + aula.getCodiceIdentificativo() + " non è attualmente agibile.");
+        }
+
+        String idSerie = UUID.randomUUID().toString();
+        List<Prenotazione> occorrenzeDaInserire = new ArrayList<>();
+
+        LocalDate dataCorrente = dataInizio;
+        while (!dataCorrente.isAfter(dataFine)) {
+            FasciaOraria fasciaOccorrenza = new FasciaOraria(
+                    dataCorrente,
+                    prenotazioneBase.getOraInizio(),
+                    prenotazioneBase.getOraFine()
+            );
+
+            if (verificaSovrapposizione(aula.getCodiceIdentificativo(), fasciaOccorrenza, null)) {
+                throw new IllegalArgumentException(
+                        "Conflitto aula rilevato in data " + dataCorrente + " per la serie ricorrente.");
+            }
+            if (verificaSovrapposizioneDocente(prenotazioneBase.getDocente().getEmail(), fasciaOccorrenza, null)) {
+                throw new IllegalArgumentException(
+                        "Conflitto docente rilevato in data " + dataCorrente + " per la serie ricorrente.");
+            }
+
+            String idOccorrenza = dataCorrente.equals(dataInizio)
+                    ? prenotazioneBase.getId()
+                    : UUID.randomUUID().toString();
+
+            Prenotazione occorrenza = new Prenotazione(
+                    idOccorrenza,
+                    fasciaOccorrenza,
+                    prenotazioneBase.getTipologia(),
+                    prenotazioneBase.getTitolo(),
+                    prenotazioneBase.getPartecipantiAttesi(),
+                    aula,
+                    prenotazioneBase.getDocente()
+            );
+            occorrenza.setIdSerie(idSerie);
+            occorrenzeDaInserire.add(occorrenza);
+
+            dataCorrente = dataCorrente.plusWeeks(1);
+        }
+
+        prenotazioni.addAll(occorrenzeDaInserire);
+        sincronizzaArchivio();
+        return Collections.unmodifiableList(occorrenzeDaInserire);
     }
 
     /**
@@ -266,7 +444,12 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean eliminaPrenotazione(String idPrenotazione) {
-        return false;
+        Objects.requireNonNull(idPrenotazione, "L'ID della prenotazione non può essere nullo.");
+        boolean rimossa = prenotazioni.removeIf(p -> p.getId().equals(idPrenotazione));
+        if (rimossa) {
+            sincronizzaArchivio();
+        }
+        return rimossa;
     }
 
     /**
@@ -280,7 +463,12 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean eliminaSeriePrenotazioni(String idSerie) {
-        return false;
+        Objects.requireNonNull(idSerie, "L'ID della serie non può essere nullo.");
+        boolean rimossa = prenotazioni.removeIf(p -> idSerie.equals(p.getIdSerie()));
+        if (rimossa) {
+            sincronizzaArchivio();
+        }
+        return rimossa;
     }
 
     /**
@@ -297,17 +485,25 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean eliminaPrenotazioniFutureSerie(String idSerie, LocalDate aPartireDa) {
-        return false;
+        Objects.requireNonNull(idSerie, "L'ID della serie non può essere nullo.");
+        Objects.requireNonNull(aPartireDa, "La data di riferimento non può essere nulla.");
+        boolean rimossa = prenotazioni.removeIf(
+                p -> idSerie.equals(p.getIdSerie()) && !p.getData().isBefore(aPartireDa)
+        );
+        if (rimossa) {
+            sincronizzaArchivio();
+        }
+        return rimossa;
     }
 
     /**
      * @brief Restituisce l'elenco di tutte le prenotazioni attive nel sistema.
      *
-     * @return Una lista di oggetti {@link Prenotazione}.
+     * @return Una lista non modificabile di oggetti {@link Prenotazione}.
      */
     @Override
     public List<Prenotazione> getPrenotazioni() {
-        return null;
+        return Collections.unmodifiableList(new ArrayList<>(prenotazioni));
     }
 
     /**
@@ -320,7 +516,18 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public List<Prenotazione> filtraPrenotazioni(LocalDate data, String codiceAula, String emailDocente) {
-        return null;
+        boolean filtraAula = codiceAula != null && !codiceAula.isBlank();
+        boolean filtraDocente = emailDocente != null && !emailDocente.isBlank();
+        String codicePulito = filtraAula ? codiceAula.trim() : null;
+        String emailPulita = filtraDocente ? emailDocente.trim() : null;
+
+        return prenotazioni.stream()
+                .filter(p -> data == null || p.getData().equals(data))
+                .filter(p -> !filtraAula || p.getAula().getCodiceIdentificativo().equalsIgnoreCase(codicePulito))
+                .filter(p -> !filtraDocente || p.getDocente().getEmail().equalsIgnoreCase(emailPulita))
+                .sorted(Comparator.comparing(Prenotazione::getData)
+                        .thenComparing(Prenotazione::getOraInizio))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -333,6 +540,19 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public boolean verificaSovrapposizione(String codiceAula, FasciaOraria fasciaOraria, String idPrenotazioneEsclusa) {
+        Objects.requireNonNull(codiceAula, "Il codice dell'aula non può essere nullo.");
+        Objects.requireNonNull(fasciaOraria, "La fascia oraria non può essere nulla.");
+
+        String codicePulito = codiceAula.trim();
+        for (Prenotazione p : prenotazioni) {
+            if (idPrenotazioneEsclusa != null && p.getId().equals(idPrenotazioneEsclusa)) {
+                continue;
+            }
+            if (p.getAula().getCodiceIdentificativo().equalsIgnoreCase(codicePulito)
+                    && p.siSovrappone(fasciaOraria)) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -346,6 +566,13 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public void caricaDati() throws IOException, ClassNotFoundException {
+        List<Aula> auleCaricate = archivio.caricaAule();
+        List<Docente> docentiCaricati = archivio.caricaDocenti();
+        List<Prenotazione> prenotazioniCaricate = archivio.caricaPrenotazioni();
+
+        this.aule = (auleCaricate != null) ? new ArrayList<>(auleCaricate) : new ArrayList<>();
+        this.docenti = (docentiCaricati != null) ? new ArrayList<>(docentiCaricati) : new ArrayList<>();
+        this.prenotazioni = (prenotazioniCaricate != null) ? new ArrayList<>(prenotazioniCaricate) : new ArrayList<>();
     }
 
     /**
@@ -355,6 +582,11 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public void salvaDati() throws IOException {
+        archivio.salvaDati(
+                new ArrayList<>(aule),
+                new ArrayList<>(docenti),
+                new ArrayList<>(prenotazioni)
+        );
     }
 
     /**
@@ -373,5 +605,47 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      */
     @Override
     public void esportaOrarioSettimanale(Aula aula, LocalDate lunediSettimana, File fileDestinazione) throws IOException {
+        Objects.requireNonNull(aula, "L'aula non può essere nulla.");
+        Objects.requireNonNull(lunediSettimana, "La data del lunedì non può essere nulla.");
+        Objects.requireNonNull(fileDestinazione, "Il file di destinazione non può essere nullo.");
+
+        LocalDate domenicaSettimana = lunediSettimana.plusDays(6);
+        List<Prenotazione> prenotazioniSettimana = prenotazioni.stream()
+                .filter(p -> p.getAula().equals(aula))
+                .filter(p -> !p.getData().isBefore(lunediSettimana) && !p.getData().isAfter(domenicaSettimana))
+                .sorted(Comparator.comparing(Prenotazione::getData)
+                        .thenComparing(Prenotazione::getOraInizio))
+                .collect(Collectors.toList());
+
+        archivio.esportaOrarioSettimanale(aula, lunediSettimana, prenotazioniSettimana, fileDestinazione);
+    }
+
+    /**
+     * @brief Verifica se un docente è già impegnato in una determinata fascia oraria.
+     */
+    private boolean verificaSovrapposizioneDocente(String emailDocente, FasciaOraria fasciaOraria,
+                                                   String idPrenotazioneEsclusa) {
+        String emailPulita = emailDocente.trim();
+        for (Prenotazione p : prenotazioni) {
+            if (idPrenotazioneEsclusa != null && p.getId().equals(idPrenotazioneEsclusa)) {
+                continue;
+            }
+            if (p.getDocente().getEmail().equalsIgnoreCase(emailPulita)
+                    && p.siSovrappone(fasciaOraria)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @brief Sincronizza automaticamente lo stato in memoria con il DAO dopo le modifiche CRUD.
+     */
+    private void sincronizzaArchivio() {
+        try {
+            salvaDati();
+        } catch (IOException e) {
+            System.err.println("Errore durante il salvataggio automatico dei dati: " + e.getMessage());
+        }
     }
 }
