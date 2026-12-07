@@ -17,14 +17,8 @@ package it.unisa.ingsoft.prenotazioni.view;
 
 import it.unisa.ingsoft.prenotazioni.model.Aula;
 import it.unisa.ingsoft.prenotazioni.model.StatoAula;
-
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 
 public class GestioneAuleView {

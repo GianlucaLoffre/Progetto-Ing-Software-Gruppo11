@@ -10,20 +10,12 @@ import it.unisa.ingsoft.prenotazioni.model.Aula;
 import it.unisa.ingsoft.prenotazioni.model.Docente;
 import it.unisa.ingsoft.prenotazioni.model.Prenotazione;
 import it.unisa.ingsoft.prenotazioni.model.TipologiaAttivita;
+import javafx.scene.Parent;
+import javafx.scene.control.*;
+import javafx.scene.layout.BorderPane;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-
-import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.BorderPane;
 
 /**
  * @brief Vista grafica (livello Boundary/View) dedicata alla gestione delle prenotazioni dipartimentali.
