@@ -22,6 +22,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.layout.Region;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
@@ -189,14 +190,12 @@ public class PrenotazioniController {
             List<Aula> auleLibereSenzaCapienza = modello.cercaAuleDisponibili(fasciaOraria, 0);
             if (!auleLibereSenzaCapienza.isEmpty()) {
                 int count = auleLibereSenzaCapienza.size();
-                String verboEAule = count == 1
-                        ? "risulta però 1 aula libera"
-                        : "risultano però " + count + " aule libere";
-                return "Nessuna aula libera nella fascia oraria selezionata dispone di almeno "
-                        + capienzaMinima + " posti (" + verboEAule + " con capienza inferiore).";
+                String auleLibere = count == 1 ? "1 aula libera" : count + " aule libere";
+                return "Nessuna aula libera con almeno " + capienzaMinima
+                        + " posti (" + auleLibere + " con meno posti).";
             }
         }
-        return "Non risultano aule disponibili per la fascia oraria selezionata.";
+        return "Nessuna aula disponibile nella fascia oraria selezionata.";
     }
 
     private void handleTipoPrenotazioneChanged(ActionEvent event) {
@@ -554,28 +553,25 @@ public class PrenotazioniController {
         comboFine.getSelectionModel().clearSelection();
     }
 
-    private void mostraInfo(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    private void mostraAlert(Alert.AlertType tipo, String titolo, String messaggio) {
+        Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.showAndWait();
+    }
+
+    private void mostraInfo(String titolo, String messaggio) {
+        mostraAlert(Alert.AlertType.INFORMATION, titolo, messaggio);
     }
 
     private void mostraErrore(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
+        mostraAlert(Alert.AlertType.ERROR, titolo, messaggio);
     }
 
     private void mostraAvviso(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
+        mostraAlert(Alert.AlertType.WARNING, titolo, messaggio);
     }
 
     private boolean mostraConferma(String titolo, String messaggio) {
@@ -583,6 +579,7 @@ public class PrenotazioniController {
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(messaggio);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
 
         Optional<ButtonType> risultato = alert.showAndWait();
         return risultato.isPresent() && risultato.get() == ButtonType.OK;
@@ -593,6 +590,7 @@ public class PrenotazioniController {
         alert.setTitle("Cancellazione Prenotazione Ricorrente");
         alert.setHeaderText("La prenotazione fa parte di una serie periodica.");
         alert.setContentText("Seleziona l'ambito di eliminazione desiderato:");
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
 
         ButtonType btnSingola = new ButtonType("Solo questa occorrenza");
         ButtonType btnFuture = new ButtonType("Questa e le future");
