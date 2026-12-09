@@ -90,40 +90,27 @@ public class PrenotazioniController {
             List<Docente> docenti = modello.getDocenti();
             List<Aula> aule = modello.getAule();
 
-            if (vista.getAulaComboBox() != null) {
-                Aula selezionata = vista.getAulaComboBox().getValue();
-                vista.getAulaComboBox().getItems().setAll(aule);
-                vista.getAulaComboBox().setValue(
-                        selezionata != null && aule.contains(selezionata) ? selezionata : null
-                );
-            }
-            if (vista.getDocenteComboBox() != null) {
-                Docente selezionato = vista.getDocenteComboBox().getValue();
-                vista.getDocenteComboBox().getItems().setAll(docenti);
-                vista.getDocenteComboBox().setValue(
-                        selezionato != null && docenti.contains(selezionato) ? selezionato : null
-                );
-            }
-            if (vista.getFiltroDocenteComboBox() != null) {
-                Docente selezionato = vista.getFiltroDocenteComboBox().getValue();
-                vista.getFiltroDocenteComboBox().getItems().setAll(docenti);
-                vista.getFiltroDocenteComboBox().setValue(
-                        selezionato != null && docenti.contains(selezionato) ? selezionato : null
-                );
-            }
-            if (vista.getFiltroAulaComboBox() != null) {
-                Aula selezionata = vista.getFiltroAulaComboBox().getValue();
-                vista.getFiltroAulaComboBox().getItems().setAll(aule);
-                vista.getFiltroAulaComboBox().setValue(
-                        selezionata != null && aule.contains(selezionata) ? selezionata : null
-                );
-            }
+            aggiornaComboBox(vista.getAulaComboBox(), aule);
+            aggiornaComboBox(vista.getDocenteComboBox(), docenti);
+            aggiornaComboBox(vista.getFiltroAulaComboBox(), aule);
+            aggiornaComboBox(vista.getFiltroDocenteComboBox(), docenti);
+            aggiornaComboBox(vista.getEsportaAulaComboBox(), aule);
         } catch (Exception e) {
             mostraErrore("Errore caricamento anagrafiche",
                     "Impossibile aggiornare gli elenchi di aule e docenti: " + e.getMessage());
         } finally {
             aggiornamentoFiltriInCorso = false;
         }
+    }
+
+    private <T> void aggiornaComboBox(ComboBox<T> comboBox, List<T> elementi) {
+        if (comboBox == null) {
+            return;
+        }
+        T selezionato = comboBox.getValue();
+        comboBox.getItems().setAll(elementi);
+        int idx = selezionato != null ? elementi.indexOf(selezionato) : -1;
+        comboBox.setValue(idx >= 0 ? elementi.get(idx) : null);
     }
 
     private void setupEventHandlers() {
@@ -304,16 +291,20 @@ public class PrenotazioniController {
     }
 
     private void handleEsportaOrarioSettimanale(ActionEvent event) {
-        Aula aulaSelezionata = risolviAulaPerEsportazione();
-        LocalDate dataRiferimento = vista.getDataRicercaPicker().getValue();
+        Aula aulaSelezionata = vista.getEsportaAulaComboBox() != null
+                ? vista.getEsportaAulaComboBox().getValue()
+                : null;
+        LocalDate dataRiferimento = vista.getEsportaSettimanaPicker() != null
+                ? vista.getEsportaSettimanaPicker().getValue()
+                : null;
 
         if (aulaSelezionata == null) {
-            mostraErrore("Aula mancante", "Selezionare l'aula per cui si desidera esportare il prospetto settimanale.");
+            mostraErrore("Aula mancante", "Selezionare un'aula dal menu 'Esporta Aula' prima di procedere.");
             return;
         }
 
         if (dataRiferimento == null) {
-            mostraErrore("Data mancante", "Selezionare una data appartenente alla settimana di interesse.");
+            mostraErrore("Settimana mancante", "Selezionare una data nel campo 'Settimana' per individuare la settimana da esportare.");
             return;
         }
 
@@ -326,8 +317,8 @@ public class PrenotazioniController {
         fileChooser.setInitialFileName("Orario_" + nomeAulaSicuro + "_" + lunediSettimana + ".txt");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di testo (*.txt)", "*.txt"));
 
-        Window finestra = vista.getAulaComboBox().getScene() != null
-                ? vista.getAulaComboBox().getScene().getWindow()
+        Window finestra = (vista.getRoot() != null && vista.getRoot().getScene() != null)
+                ? vista.getRoot().getScene().getWindow()
                 : null;
         File fileDestinazione = fileChooser.showSaveDialog(finestra);
 
@@ -481,17 +472,6 @@ public class PrenotazioniController {
             default:
                 return false;
         }
-    }
-
-    private Aula risolviAulaPerEsportazione() {
-        if (vista.getAulaComboBox() != null && vista.getAulaComboBox().getValue() != null) {
-            return vista.getAulaComboBox().getValue();
-        }
-        if (vista.getFiltroAulaComboBox() != null && vista.getFiltroAulaComboBox().getValue() != null) {
-            return vista.getFiltroAulaComboBox().getValue();
-        }
-        Prenotazione selezionata = vista.getTabellaPrenotazioni().getSelectionModel().getSelectedItem();
-        return selezionata != null ? selezionata.getAula() : null;
     }
 
     private void aggiornaTabellaPrenotazioni() {
