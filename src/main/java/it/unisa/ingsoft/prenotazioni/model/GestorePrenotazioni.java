@@ -43,7 +43,7 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     private List<Docente> docenti;
 
     /**
-     * @brief Elenco in memoria delle prenotazioni attive.
+     * @brief Elenco in memoria delle prenotazioni attive e storiche.
      */
     private List<Prenotazione> prenotazioni;
 
@@ -66,16 +66,24 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     /**
      * @brief Inserisce una nuova aula nell'anagrafica del dipartimento.
      *
-     * @pre L'oggetto aula non deve essere nullo e il suo codice identificativo non deve essere già presente nel registro.
+     * Verifica l'univocità del codice identificativo e l'assenza di un'altra aula
+     * con la stessa denominazione all'interno del medesimo edificio (FI1.1, ED1).
+     *
+     * @pre L'oggetto aula non deve essere nullo, il codice identificativo non deve essere già presente
+     *      e non deve esistere un'aula con lo stesso nome nello stesso edificio.
      * @post L'aula viene registrata nel sistema e i dati vengono sincronizzati su archivio.
      *
      * @param[in] aula Oggetto {@link Aula} da aggiungere.
-     * @return true se l'inserimento ha successo, false se esiste già un'aula con il medesimo codice identificativo.
+     * @return true se l'inserimento ha successo, false se il codice è duplicato o se esiste già
+     *         un'aula con lo stesso nome nel medesimo edificio.
      */
     @Override
     public boolean aggiungiAula(Aula aula) {
         Objects.requireNonNull(aula, "L'aula da aggiungere non può essere nulla.");
         if (cercaAulaPerCodice(aula.getCodiceIdentificativo()) != null) {
+            return false;
+        }
+        if (esisteAulaConStessoNomeInEdificio(aula.getNome(), aula.getEdificio(), null)) {
             return false;
         }
         aule.add(aula);
@@ -86,17 +94,23 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     /**
      * @brief Modifica i dati anagrafici o operativi di un'aula esistente.
      *
+     * Verifica che l'eventuale nuovo nome non sia già assegnato a un'altra aula
+     * nello stesso edificio (FI1.2, ED1).
+     *
      * @pre L'aula specificata deve esistere nel registro (stesso codice identificativo).
      * @post I campi modificabili (nome, edificio, piano, capienza, stato, dotazioni) vengono aggiornati e salvati su disco.
      *
      * @param[in] aula Oggetto {@link Aula} contenente i dati aggiornati.
-     * @return true se la modifica ha successo, false se l'aula non è stata trovata.
+     * @return true se la modifica ha successo, false se l'aula non è stata trovata o se viola il vincolo nome/edificio.
      */
     @Override
     public boolean modificaAula(Aula aula) {
         Objects.requireNonNull(aula, "L'aula da modificare non può essere nulla.");
         Aula esistente = cercaAulaPerCodice(aula.getCodiceIdentificativo());
         if (esistente == null) {
+            return false;
+        }
+        if (esisteAulaConStessoNomeInEdificio(aula.getNome(), aula.getEdificio(), esistente.getCodiceIdentificativo())) {
             return false;
         }
         esistente.setNome(aula.getNome());
@@ -110,13 +124,16 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     }
 
     /**
-     * @brief Rimuove un'aula dall'anagrafica dipartimentale.
+     * @brief Rimuove un'aula dall'anagrafica dipartimentale se priva di prenotazioni future.
+     *
+     * Mantiene congelati i riferimenti storici dell'aula nelle eventuali prenotazioni passate (FI1.3, ED4).
      *
      * @pre Il codiceIdentificativo deve essere non nullo e corrispondere a un'aula censita.
-     * @post L'aula viene rimossa dall'elenco attivo; le prenotazioni associate vengono rimosse coerentemente.
+     * @post Se non esistono prenotazioni odierne o future, l'aula viene rimossa dal catalogo attivo
+     *       e lo stato viene salvato su disco.
      *
      * @param[in] codiceIdentificativo Il codice univoco dell'aula da rimuovere.
-     * @return true se l'aula è stata eliminata, false se non è stata trovata.
+     * @return true se l'aula è stata eliminata, false se non esiste o se ha prenotazioni future.
      */
     @Override
     public boolean eliminaAula(String codiceIdentificativo) {
@@ -127,8 +144,14 @@ public class GestorePrenotazioni implements ServizioDipartimento {
         if (daEliminare == null) {
             return false;
         }
+
+        for (Prenotazione p : prenotazioni) {
+            if (p.getAula().equals(daEliminare) && !p.getData().isBefore(LocalDate.now())) {
+                return false;
+            }
+        }
+
         aule.remove(daEliminare);
-        prenotazioni.removeIf(p -> p.getAula().equals(daEliminare));
         sincronizzaArchivio();
         return true;
     }
@@ -164,20 +187,30 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     }
 
     /**
-     * @brief Filtra le aule in base a una stringa di ricerca sul nome (case-insensitive).
+     * @brief Filtra le aule in base a una stringa di ricerca sul nome o sul codice (case-insensitive).
      *
      * @param[in] query Sottostringa di ricerca; se nulla o vuota restituisce tutte le aule.
-     * @return Lista delle aule la cui denominazione contiene la query specificata.
+     * @return Lista delle aule il cui nome o codice identificativo contiene la query specificata.
      */
     @Override
     public List<Aula> filtraAulePerNome(String query) {
         if (query == null || query.isBlank()) {
             return getAule();
         }
-        String q = query.trim().toLowerCase(Locale.ROOT);
-        return aule.stream()
-                .filter(a -> a.getNome().toLowerCase(Locale.ROOT).contains(q))
-                .collect(Collectors.toList());
+
+        String testoCercato = query.trim().toLowerCase(Locale.ROOT);
+        List<Aula> risultati = new ArrayList<>();
+
+        for (Aula aula : aule) {
+            String nome = aula.getNome().toLowerCase(Locale.ROOT);
+            String codice = aula.getCodiceIdentificativo().toLowerCase(Locale.ROOT);
+
+            if (nome.contains(testoCercato) || codice.contains(testoCercato)) {
+                risultati.add(aula);
+            }
+        }
+
+        return risultati;
     }
 
     /**
@@ -252,10 +285,12 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     }
 
     /**
-     * @brief Cancella un docente dal sistema.
+     * @brief Cancella un docente dal sistema se non è responsabile di prenotazioni future.
+     *
+     * Mantiene congelati i riferimenti del docente nelle eventuali prenotazioni passate (FI2.3, ED4).
      *
      * @param[in] email Indirizzo email istituzionale del docente da eliminare.
-     * @return true se il docente è stato eliminato con successo, false altrimenti.
+     * @return true se il docente è stato eliminato con successo, false se non esiste o ha prenotazioni future.
      */
     @Override
     public boolean eliminaDocente(String email) {
@@ -266,8 +301,14 @@ public class GestorePrenotazioni implements ServizioDipartimento {
         if (daEliminare == null) {
             return false;
         }
+
+        for (Prenotazione p : prenotazioni) {
+            if (p.getDocente().equals(daEliminare) && !p.getData().isBefore(LocalDate.now())) {
+                return false;
+            }
+        }
+
         docenti.remove(daEliminare);
-        prenotazioni.removeIf(p -> p.getDocente().equals(daEliminare));
         sincronizzaArchivio();
         return true;
     }
@@ -293,31 +334,46 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     }
 
     /**
-     * @brief Restituisce l'elenco di tutti i docenti registrati.
+     * @brief Restituisce l'elenco di tutti i docenti registrati ordinati alfabeticamente per cognome e nome (FI2.4).
      *
-     * @return Una lista non modificabile di oggetti {@link Docente}.
+     * @return Una lista non modificabile e ordinata di oggetti {@link Docente}.
      */
     @Override
     public List<Docente> getDocenti() {
-        return Collections.unmodifiableList(new ArrayList<>(docenti));
+        List<Docente> ordinati = new ArrayList<>(docenti);
+        ordinati.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+        return Collections.unmodifiableList(ordinati);
     }
 
     /**
-     * @brief Filtra l'elenco dei docenti per cognome o nome.
+     * @brief Filtra l'elenco dei docenti per cognome, nome o email istituzionale (case-insensitive).
      *
-     * @param[in] query Sottostringa di ricerca; se vuota o nulla restituisce tutti i docenti.
-     * @return Lista dei docenti il cui nominativo contiene il pattern specificato.
+     * @param[in] query Sottostringa di ricerca; se vuota o nulla restituisce tutti i docenti ordinati.
+     * @return Lista dei docenti il cui nominativo o indirizzo email contiene il pattern specificato.
      */
     @Override
     public List<Docente> filtraDocentiPerNominativo(String query) {
         if (query == null || query.isBlank()) {
             return getDocenti();
         }
-        String q = query.trim().toLowerCase(Locale.ROOT);
-        return docenti.stream()
-                .filter(d -> d.getNominativoCompleto().toLowerCase(Locale.ROOT).contains(q)
-                        || (d.getNome() + " " + d.getCognome()).toLowerCase(Locale.ROOT).contains(q))
-                .collect(Collectors.toList());
+
+        String testoCercato = query.trim().toLowerCase(Locale.ROOT);
+        List<Docente> risultati = new ArrayList<>();
+
+        for (Docente docente : getDocenti()) {
+            String cognomeNome = docente.getNominativoCompleto().toLowerCase(Locale.ROOT);
+            String nomeCognome = (docente.getNome() + " " + docente.getCognome()).toLowerCase(Locale.ROOT);
+            String email = docente.getEmail().toLowerCase(Locale.ROOT);
+
+            if (cognomeNome.contains(testoCercato)
+                    || nomeCognome.contains(testoCercato)
+                    || email.contains(testoCercato)) {
+                risultati.add(docente);
+            }
+        }
+
+        return risultati;
     }
 
     /**
@@ -497,13 +553,16 @@ public class GestorePrenotazioni implements ServizioDipartimento {
     }
 
     /**
-     * @brief Restituisce l'elenco di tutte le prenotazioni attive nel sistema.
+     * @brief Restituisce l'elenco di tutte le prenotazioni ordinate cronologicamente per data e ora (FI3.7).
      *
-     * @return Una lista non modificabile di oggetti {@link Prenotazione}.
+     * @return Una lista non modificabile e ordinata di oggetti {@link Prenotazione}.
      */
     @Override
     public List<Prenotazione> getPrenotazioni() {
-        return Collections.unmodifiableList(new ArrayList<>(prenotazioni));
+        List<Prenotazione> ordinate = new ArrayList<>(prenotazioni);
+        ordinate.sort(Comparator.comparing(Prenotazione::getData)
+                .thenComparing(Prenotazione::getOraInizio));
+        return Collections.unmodifiableList(ordinate);
     }
 
     /**
@@ -512,7 +571,7 @@ public class GestorePrenotazioni implements ServizioDipartimento {
      * @param[in] data Filtro per giorno specifico (opzionale, null per ignorare).
      * @param[in] codiceAula Filtro per aula (opzionale, null per ignorare).
      * @param[in] emailDocente Filtro per docente incaricato (opzionale, null per ignorare).
-     * @return Lista delle prenotazioni che soddisfano tutti i criteri non nulli forniti.
+     * @return Lista delle prenotazioni che soddisfano tutti i criteri non nulli forniti, ordinate cronologicamente.
      */
     @Override
     public List<Prenotazione> filtraPrenotazioni(LocalDate data, String codiceAula, String emailDocente) {
@@ -618,6 +677,24 @@ public class GestorePrenotazioni implements ServizioDipartimento {
                 .collect(Collectors.toList());
 
         archivio.esportaOrarioSettimanale(aula, lunediSettimana, prenotazioniSettimana, fileDestinazione);
+    }
+
+    /**
+     * @brief Verifica se esiste già un'aula con lo stesso nome all'interno del medesimo edificio.
+     */
+    private boolean esisteAulaConStessoNomeInEdificio(String nome, String edificio, String codiceEscluso) {
+        String nomePulito = nome.trim();
+        String edificioPulito = edificio.trim();
+        for (Aula a : aule) {
+            if (codiceEscluso != null && a.getCodiceIdentificativo().equalsIgnoreCase(codiceEscluso.trim())) {
+                continue;
+            }
+            if (a.getEdificio().trim().equalsIgnoreCase(edificioPulito)
+                    && a.getNome().trim().equalsIgnoreCase(nomePulito)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
