@@ -387,9 +387,11 @@ public class GestioneAuleController {
             ObservableList<Aula> datiTabella = FXCollections.observableArrayList(elencoAule);
 
             vista.getTabellaAule().setItems(datiTabella);
+            vista.getTabellaAule().refresh();
             vista.getTabellaAule().getSelectionModel().clearSelection();
         } catch (Exception e) {
-            mostraErrore("Errore caricamento dati", "Impossibile recuperare l'elenco delle aule dall'archivio: " + e.getMessage());
+            mostraErrore("Errore caricamento dati",
+                    "Impossibile recuperare l'elenco delle aule dall'archivio: " + e.getMessage());
         }
     }
 
