@@ -442,10 +442,10 @@ public class PrenotazioniController {
                 return null;
             }
             if (numeroPartecipanti > aulaSelezionata.getCapienza()) {
-                mostraErrore("Capienza superata",
-                        "Il numero di partecipanti attesi (" + numeroPartecipanti
-                                + ") supera la capienza dell'aula (" + aulaSelezionata.getCapienza() + " posti).");
-                return null;
+                mostraAvviso("Capienza superata",
+                        "Attenzione: il numero di partecipanti attesi (" + numeroPartecipanti
+                                + ") supera la capienza dell'aula (" + aulaSelezionata.getCapienza() + " posti).\n"
+                                + "La prenotazione verrà comunque registrata.");
             }
             return numeroPartecipanti;
         } catch (NumberFormatException e) {

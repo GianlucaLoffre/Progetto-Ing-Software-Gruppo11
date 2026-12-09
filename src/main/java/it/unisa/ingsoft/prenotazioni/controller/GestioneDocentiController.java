@@ -126,8 +126,7 @@ public class GestioneDocentiController {
 
         boolean confermato = mostraConferma(
                 "Conferma eliminazione",
-                "Sei sicuro di voler eliminare definitivamente il docente " + docenteSelezionato.getNominativoCompleto() + "?\n" +
-                        "Verranno rimosse anche le eventuali prenotazioni associate."
+                "Sei sicuro di voler eliminare definitivamente il docente " + docenteSelezionato.getNominativoCompleto() + "?"
         );
         if (!confermato) {
             return;
@@ -136,8 +135,14 @@ public class GestioneDocentiController {
         try {
             boolean eliminato = modello.eliminaDocente(docenteSelezionato.getEmail());
             if (!eliminato) {
-                mostraErrore("Impossibile eliminare il docente",
-                        "Il docente '" + docenteSelezionato.getEmail() + "' non è stato trovato in archivio.");
+                if (modello.cercaDocentePerEmail(docenteSelezionato.getEmail()) != null) {
+                    mostraErrore("Impossibile eliminare il docente",
+                            "Il docente " + docenteSelezionato.getNominativoCompleto()
+                                    + " ha prenotazioni future attive e non può essere eliminato.");
+                } else {
+                    mostraErrore("Impossibile eliminare il docente",
+                            "Il docente '" + docenteSelezionato.getEmail() + "' non è stato trovato in archivio.");
+                }
                 return;
             }
             aggiornaTabella();

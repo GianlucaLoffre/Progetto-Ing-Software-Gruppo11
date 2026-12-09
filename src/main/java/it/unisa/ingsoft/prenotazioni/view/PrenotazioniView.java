@@ -408,7 +408,9 @@ public class PrenotazioniView {
 
         colonnaAula = new TableColumn<>("Aula");
         colonnaAula.setCellValueFactory(cell -> new SimpleStringProperty(
-                cell.getValue().getAula() != null ? cell.getValue().getAula().getNome() : "-"
+                cell.getValue().getAula() != null
+                        ? cell.getValue().getAula().getCodiceIdentificativo() + " - " + cell.getValue().getAula().getNome()
+                        : "-"
         ));
         colonnaAula.setMinWidth(90);
         colonnaAula.setMaxWidth(160);
@@ -541,7 +543,8 @@ public class PrenotazioniView {
         comboBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Aula aula) {
-                return aula == null ? "" : aula.getNome();
+                return aula == null ? ""
+                        : aula.getCodiceIdentificativo() + " - " + aula.getNome() + " (" + aula.getEdificio() + ")";
             }
 
             @Override
