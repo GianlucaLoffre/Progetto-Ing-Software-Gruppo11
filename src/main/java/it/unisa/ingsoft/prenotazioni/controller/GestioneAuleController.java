@@ -172,7 +172,10 @@ public class GestioneAuleController {
         try {
             boolean inserita = modello.aggiungiAula(nuovaAula);
             if (!inserita) {
-                mostraErrore("Errore inserimento aula", "Esiste già un'aula con codice '" + codice + "'.");
+                String motivo = modello.cercaAulaPerCodice(codice) != null
+                        ? "Esiste già un'aula con codice '" + codice + "'."
+                        : "Esiste già un'aula denominata '" + nome + "' nell'edificio '" + edificio + "'.";
+                mostraErrore("Errore inserimento aula", motivo);
                 return;
             }
             aggiornaTabella();
@@ -266,7 +269,9 @@ public class GestioneAuleController {
         try {
             boolean modificata = modello.modificaAula(aulaAggiornata);
             if (!modificata) {
-                mostraErrore("Errore modifica aula", "Impossibile aggiornare l'aula '" + codiceId + "'.");
+                mostraErrore("Errore modifica aula",
+                        "Impossibile aggiornare l'aula '" + codiceId
+                                + "': verifica che non esista già un'aula con lo stesso nome nello stesso edificio.");
                 return;
             }
             aggiornaTabella();
@@ -382,17 +387,8 @@ public class GestioneAuleController {
      * @brief Ricarica l'elenco aggiornato delle aule dal modello di dominio nella tabella della vista.
      */
     private void aggiornaTabella() {
-        try {
-            List<Aula> elencoAule = modello.getAule();
-            ObservableList<Aula> datiTabella = FXCollections.observableArrayList(elencoAule);
-
-            vista.getTabellaAule().setItems(datiTabella);
-            vista.getTabellaAule().refresh();
-            vista.getTabellaAule().getSelectionModel().clearSelection();
-        } catch (Exception e) {
-            mostraErrore("Errore caricamento dati",
-                    "Impossibile recuperare l'elenco delle aule dall'archivio: " + e.getMessage());
-        }
+        handleFiltraAule();
+        vista.getTabellaAule().refresh();
     }
 
     /**
