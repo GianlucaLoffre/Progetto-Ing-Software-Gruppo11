@@ -182,6 +182,11 @@ public class MainApp extends Application {
         // Scheda 3: Gestione Prenotazioni
         Tab tabPrenotazioni = new Tab("Prenotazioni", this.prenotazioniView.getRoot());
         tabPrenotazioni.setClosable(false);
+        tabPrenotazioni.setOnSelectionChanged(event -> {
+            if (tabPrenotazioni.isSelected()) {
+                this.prenotazioniController.aggiornaDatiAnagrafici();
+            }
+        });
 
         // Aggiunta delle schede al contenitore principale
         tabPane.getTabs().addAll(tabAule, tabDocenti, tabPrenotazioni);

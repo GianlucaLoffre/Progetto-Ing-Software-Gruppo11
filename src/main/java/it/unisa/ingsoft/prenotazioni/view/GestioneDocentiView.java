@@ -3,11 +3,9 @@
  * @brief Componente grafico (View) per la gestione dell'anagrafica dei docenti.
  *
  * Questa classe realizza la vista JavaFX preposta alla visualizzazione tabellare,
- * all'inserimento, alla modifica, all'eliminazione e al filtraggio per nominativo o e-mail dei docenti.
- * In conformità al pattern architetturale MVC, la classe incapsula i componenti grafici
- * ed espone i relativi metodi getter pubblici verso {@link it.unisa.ingsoft.prenotazioni.controller.GestioneDocentiController},
- * consentendo la registrazione degli ascoltatori degli eventi e la sincronizzazione
- * dei dati senza introdurre accoppiamento con la logica di business.
+ * all'inserimento, alla modifica, all'eliminazione e al filtraggio dei docenti.
+ * Espone metodi di facciata e getter pubblici verso {@link it.unisa.ingsoft.prenotazioni.controller.GestioneDocentiController},
+ * mantenendo la vista disaccoppiata dalla logica di business.
  *
  * @author Gruppo 11
  * @version 1.0
@@ -19,101 +17,48 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Separator;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 
 import java.util.List;
 
 public class GestioneDocentiView {
 
-    /** @brief Regole di stile CSS condivise per i pannelli riquadrati (card) della vista. */
     private static final String STYLE_CARD =
             "-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; " +
                     "-fx-border-radius: 8; -fx-background-radius: 8;";
 
-    /** @brief Regole di stile CSS condivise per i campi di input testuali. */
     private static final String STYLE_INPUT =
             "-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; " +
                     "-fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5 8 5 8;";
 
-    /** @brief Pannello radice del grafo di scena della vista Gestione Docenti. */
     private BorderPane root;
 
-    /** @brief Tabella centrale per la visualizzazione dell'anagrafica dei docenti. */
     private TableView<Docente> tabellaDocenti;
-
-    /** @brief Colonna della tabella relativa all'indirizzo email istituzionale del docente. */
     private TableColumn<Docente, String> colonnaEmail;
-
-    /** @brief Colonna della tabella relativa al cognome del docente. */
     private TableColumn<Docente, String> colonnaCognome;
-
-    /** @brief Colonna della tabella relativa al nome del docente. */
     private TableColumn<Docente, String> colonnaNome;
 
-    /** @brief Campo di testo per l'indirizzo email istituzionale (chiave primaria univoca). */
     private TextField emailField;
-
-    /** @brief Campo di testo per il cognome del docente. */
     private TextField cognomeField;
-
-    /** @brief Campo di testo per il nome del docente. */
     private TextField nomeField;
-
-    /** @brief Campo di testo per il filtraggio dinamico dei docenti per nominativo o email. */
     private TextField filtroField;
 
-    /** @brief Pulsante per confermare l'inserimento di un nuovo docente. */
     private Button inserisciButton;
-
-    /** @brief Pulsante per salvare le modifiche ai dati anagrafici del docente selezionato. */
     private Button modificaButton;
-
-    /** @brief Pulsante per eliminare il docente selezionato dalla tabella. */
     private Button eliminaButton;
-
-    /** @brief Pulsante per svuotare i campi del modulo e riabilitare l'inserimento. */
     private Button pulisciButton;
 
-    /**
-     * @brief Costruttore di default della vista GestioneDocentiView.
-     *
-     * Inizializza i componenti grafici delegando al metodo {@link #creaInterfaccia()}
-     * la creazione e l'organizzazione del layout.
-     */
     public GestioneDocentiView() {
         creaInterfaccia();
     }
 
-    /**
-     * @brief Restituisce il nodo radice (root) del grafo di scena della vista.
-     *
-     * @return Il componente {@link Parent} (nello specifico {@link BorderPane}) contenitore dell'interfaccia.
-     */
     public Parent getRoot() {
         return root;
     }
 
-    /**
-     * @brief Costruisce la gerarchia visiva dei componenti dell'interfaccia utente.
-     *
-     * Organizza la schermata in due macro-aree verticali coerenti con il documento di progettazione:
-     * l'area superiore dedicata al modulo anagrafico ("DATI DOCENTE") e ai pulsanti di comando,
-     * e l'area inferiore dedicata alla ricerca rapida e alla tabella dei docenti.
-     */
     private void creaInterfaccia() {
         root = new BorderPane();
         root.setPadding(new Insets(14));
@@ -123,12 +68,6 @@ public class GestioneDocentiView {
         root.setCenter(creaAreaInferioreTabella());
     }
 
-    /**
-     * @brief Costruisce l'area superiore contenente il modulo anagrafico "DATI DOCENTE"
-     *        e i pulsanti per le operazioni CRUD.
-     *
-     * @return Il contenitore {@link VBox} dell'area superiore.
-     */
     private VBox creaAreaSuperioreModulo() {
         Label titoloSezione = new Label("DATI DOCENTE");
         titoloSezione.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
@@ -201,11 +140,6 @@ public class GestioneDocentiView {
         return cardSuperiore;
     }
 
-    /**
-     * @brief Costruisce l'area inferiore dedicata alla barra di ricerca e alla tabella dei docenti.
-     *
-     * @return Il contenitore {@link VBox} dell'area inferiore.
-     */
     private VBox creaAreaInferioreTabella() {
         Label titoloRegistro = new Label("ELENCO DOCENTI REGISTRATI");
         titoloRegistro.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
@@ -213,10 +147,10 @@ public class GestioneDocentiView {
         Region spaziatore = new Region();
         HBox.setHgrow(spaziatore, Priority.ALWAYS);
 
-        Label labelFiltro = new Label("Cerca per Nominativo o Email:");
+        Label labelFiltro = new Label("Cerca per Nominativo:");
         labelFiltro.setStyle("-fx-font-weight: bold; -fx-text-fill: #334155;");
 
-        filtroField = creaTextField("Digita cognome, nome o email...");
+        filtroField = creaTextField("Digita cognome o nome...");
         filtroField.setPrefWidth(260);
 
         HBox barraRicerca = new HBox(10, titoloRegistro, spaziatore, labelFiltro, filtroField);
@@ -251,24 +185,12 @@ public class GestioneDocentiView {
         return cardInferiore;
     }
 
-    /**
-     * @brief Crea un'etichetta formattata per i campi del modulo anagrafico.
-     *
-     * @param[in] testo Il testo dell'etichetta.
-     * @return Il controllo {@link Label} configurato.
-     */
     private Label creaEtichettaCampo(String testo) {
         Label label = new Label(testo);
         label.setStyle("-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12px;");
         return label;
     }
 
-    /**
-     * @brief Crea un campo di testo stilizzato con testo segnaposto.
-     *
-     * @param[in] prompt Il testo segnaposto mostrato quando il campo è vuoto.
-     * @return Il controllo {@link TextField} configurato.
-     */
     private TextField creaTextField(String prompt) {
         TextField field = new TextField();
         field.setPromptText(prompt);
@@ -276,14 +198,6 @@ public class GestioneDocentiView {
         return field;
     }
 
-    /**
-     * @brief Crea un pulsante stilizzato con colore di sfondo e colore del testo personalizzati.
-     *
-     * @param[in] testo Etichetta testuale del pulsante.
-     * @param[in] bgColor Codice colore esadecimale dello sfondo.
-     * @param[in] textColor Codice colore esadecimale del testo.
-     * @return Il controllo {@link Button} configurato.
-     */
     private Button creaPulsante(String testo, String bgColor, String textColor) {
         Button btn = new Button(testo);
         btn.setStyle("-fx-background-color: " + bgColor + "; -fx-text-fill: " + textColor + "; " +
@@ -292,11 +206,6 @@ public class GestioneDocentiView {
         return btn;
     }
 
-    /**
-     * @brief Genera un effetto di ombreggiatura leggera per i pannelli card dell'interfaccia.
-     *
-     * @return L'istanza di {@link DropShadow} configurata.
-     */
     private DropShadow creaOmbraCard() {
         DropShadow shadow = new DropShadow();
         shadow.setRadius(6);
@@ -305,86 +214,86 @@ public class GestioneDocentiView {
         return shadow;
     }
 
-    /**
-     * @brief Restituisce la tabella contenente l'elenco dei docenti.
-     *
-     * @return Il controllo {@link TableView} associato alle istanze di {@link Docente}.
-     */
+    // --- Metodi di facciata per ridurre l'accoppiamento verso i widget interni ---
+
+    public Docente getDocenteSelezionato() {
+        return tabellaDocenti != null ? tabellaDocenti.getSelectionModel().getSelectedItem() : null;
+    }
+
+    public void aggiornaTabellaDocenti(List<Docente> docenti) {
+        if (tabellaDocenti == null) {
+            return;
+        }
+        tabellaDocenti.getItems().clear();
+        if (docenti != null) {
+            tabellaDocenti.getItems().addAll(docenti);
+        }
+        tabellaDocenti.getSelectionModel().clearSelection();
+    }
+
+    public void deselezionaTabella() {
+        if (tabellaDocenti != null) {
+            tabellaDocenti.getSelectionModel().clearSelection();
+        }
+    }
+
+    public void popolaForm(Docente docente) {
+        if (docente == null) {
+            pulisciForm();
+            return;
+        }
+        emailField.setText(docente.getEmail());
+        emailField.setEditable(false);
+        emailField.setDisable(true);
+
+        cognomeField.setText(docente.getCognome());
+        nomeField.setText(docente.getNome());
+    }
+
+    public void pulisciForm() {
+        emailField.clear();
+        emailField.setEditable(true);
+        emailField.setDisable(false);
+
+        cognomeField.clear();
+        nomeField.clear();
+    }
+
+    // --- Getter dei componenti grafici ---
+
     public TableView<Docente> getTabellaDocenti() {
         return tabellaDocenti;
     }
 
-    /**
-     * @brief Restituisce il campo di testo per l'inserimento dell'indirizzo email istituzionale del docente.
-     *
-     * @return Il controllo {@link TextField} dell'email.
-     */
     public TextField getEmailField() {
         return emailField;
     }
 
-    /**
-     * @brief Restituisce il campo di testo per l'inserimento del cognome del docente.
-     *
-     * @return Il controllo {@link TextField} del cognome.
-     */
     public TextField getCognomeField() {
         return cognomeField;
     }
 
-    /**
-     * @brief Restituisce il campo di testo per l'inserimento del nome del docente.
-     *
-     * @return Il controllo {@link TextField} del nome.
-     */
     public TextField getNomeField() {
         return nomeField;
     }
 
-    /**
-     * @brief Restituisce il campo di testo dedicato al filtraggio dinamico per cognome, nome o email.
-     *
-     * @return Il controllo {@link TextField} del filtro di ricerca.
-     */
     public TextField getFiltroField() {
         return filtroField;
     }
 
-    /**
-     * @brief Restituisce il pulsante per confermare l'inserimento di un nuovo docente.
-     *
-     * @return Il controllo {@link Button} di inserimento.
-     */
     public Button getInserisciButton() {
         return inserisciButton;
     }
 
-    /**
-     * @brief Restituisce il pulsante per confermare la modifica dei dati del docente selezionato.
-     *
-     * @return Il controllo {@link Button} di modifica.
-     */
     public Button getModificaButton() {
         return modificaButton;
     }
 
-    /**
-     * @brief Restituisce il pulsante per eliminare il docente selezionato.
-     *
-     * @return Il controllo {@link Button} di cancellazione.
-     */
     public Button getEliminaButton() {
         return eliminaButton;
     }
 
-    /**
-     * @brief Restituisce il pulsante per pulire e reimpostare i campi del modulo di input.
-     *
-     * @return Il controllo {@link Button} di reset.
-     */
     public Button getPulisciButton() {
         return pulisciButton;
     }
-
-
 }
