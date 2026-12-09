@@ -26,8 +26,10 @@ import it.unisa.ingsoft.prenotazioni.view.PrenotazioniView;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 public class MainApp extends Application {
@@ -44,6 +46,7 @@ public class MainApp extends Application {
     private PrenotazioniController prenotazioniController;
 
     private TabPane rootTabPane;
+    private String erroreCaricamentoIniziale = null;
 
     /**
      * @brief Metodo principale di avvio dell'applicazione Java standard.
@@ -94,6 +97,21 @@ public class MainApp extends Application {
 
         // 4. Esposizione della finestra all'operatore
         primaryStage.show();
+
+        // 5. Notifica grafica all'utente se l'archivio esistente risulta corrotto o illeggibile (NF1)
+        if (this.erroreCaricamentoIniziale != null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.initOwner(primaryStage);
+            alert.setTitle("Errore caricamento archivio");
+            alert.setHeaderText("Impossibile leggere il file di archivio esistente");
+            alert.setContentText(
+                    "Il file potrebbe essere corrotto o non leggibile. "
+                            + "Il sistema è stato avviato con un archivio vuoto.\n\nDettaglio: "
+                            + this.erroreCaricamentoIniziale
+            );
+            alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+            alert.showAndWait();
+        }
     }
 
     /**
@@ -134,6 +152,7 @@ public class MainApp extends Application {
         try {
             this.modello.caricaDati();
         } catch (Exception e) {
+            this.erroreCaricamentoIniziale = e.getMessage();
             System.err.println("Attenzione: Inizializzazione con archivio vuoto o dati non caricati: " + e.getMessage());
         }
     }

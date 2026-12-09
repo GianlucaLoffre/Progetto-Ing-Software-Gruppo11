@@ -83,7 +83,7 @@ public class PrenotazioniController {
      * @brief Ricarica gli elenchi di aule e docenti nei menu a tendina della vista.
      *
      * Da invocare all'avvio e al cambio scheda verso Prenotazioni per riflettere
-     * eventuali inserimenti o eliminazioni avvenuti nelle schede Aule e Docenti.
+     * eventuali inserimenti, modifiche o eliminazioni avvenuti nelle schede Aule e Docenti.
      */
     public void aggiornaDatiAnagrafici() {
         aggiornamentoFiltriInCorso = true;
@@ -96,6 +96,7 @@ public class PrenotazioniController {
             aggiornaComboBox(vista.getFiltroAulaComboBox(), aule);
             aggiornaComboBox(vista.getFiltroDocenteComboBox(), docenti);
             aggiornaComboBox(vista.getEsportaAulaComboBox(), aule);
+            vista.getTabellaPrenotazioni().refresh();
         } catch (Exception e) {
             mostraErrore("Errore caricamento anagrafiche",
                     "Impossibile aggiornare gli elenchi di aule e docenti: " + e.getMessage());
@@ -279,6 +280,28 @@ public class PrenotazioniController {
             }
 
             aggiornaTabellaPrenotazioni();
+
+            vista.getDataRicercaPicker().setValue(null);
+            vista.getOraInizioRicercaComboBox().getSelectionModel().clearSelection();
+            vista.getOraFineRicercaComboBox().getSelectionModel().clearSelection();
+            vista.getCapienzaMinimaRicercaField().clear();
+            vista.getAulaComboBox().getItems().setAll(modello.getAule());
+            vista.getAulaComboBox().getSelectionModel().clearSelection();
+            vista.getDocenteComboBox().getSelectionModel().clearSelection();
+            if (vista.getTipologiaComboBox() != null) {
+                vista.getTipologiaComboBox().setValue(TipologiaAttivita.LEZIONE);
+            }
+            vista.getTitoloField().clear();
+            if (vista.getPartecipantiField() != null) {
+                vista.getPartecipantiField().clear();
+            }
+            if (vista.getSingolaRadioButton() != null) {
+                vista.getSingolaRadioButton().setSelected(true);
+            }
+            if (vista.getDataFineSeriePicker() != null) {
+                vista.getDataFineSeriePicker().setValue(null);
+                vista.getDataFineSeriePicker().setDisable(true);
+            }
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostraErrore("Impossibile registrare la prenotazione", e.getMessage());
         } catch (Exception e) {
@@ -327,6 +350,25 @@ public class PrenotazioniController {
         }
 
         LocalDate lunediSettimana = dataRiferimento.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate domenicaSettimana = lunediSettimana.plusDays(6);
+
+        // Conferma esplicita in caso di settimana senza prenotazioni (UC8 - flusso alternativo)
+        boolean settimanaVuota = modello
+                .filtraPrenotazioni(null, aulaSelezionata.getCodiceIdentificativo(), null)
+                .stream()
+                .noneMatch(p -> !p.getData().isBefore(lunediSettimana) && !p.getData().isAfter(domenicaSettimana));
+
+        if (settimanaVuota) {
+            boolean procedi = mostraConferma(
+                    "Settimana vuota",
+                    "L'aula selezionata non ha alcuna prenotazione nella settimana dal "
+                            + lunediSettimana + " al " + domenicaSettimana
+                            + ".\nVuoi esportare comunque il prospetto settimanale?"
+            );
+            if (!procedi) {
+                return;
+            }
+        }
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Salva prospetto orario settimanale");
@@ -516,11 +558,7 @@ public class PrenotazioniController {
     }
 
     private void aggiornaTabellaPrenotazioni() {
-        try {
-            aggiornaContenutoTabella(modello.getPrenotazioni());
-        } catch (Exception e) {
-            mostraErrore("Errore caricamento dati", "Impossibile aggiornare l'elenco delle prenotazioni: " + e.getMessage());
-        }
+        applicaFiltri();
     }
 
     private void aggiornaContenutoTabella(List<Prenotazione> prenotazioni) {
