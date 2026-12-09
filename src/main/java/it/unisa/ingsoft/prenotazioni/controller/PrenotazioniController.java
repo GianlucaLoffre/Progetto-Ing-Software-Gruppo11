@@ -238,9 +238,15 @@ public class PrenotazioniController {
             return;
         }
 
-        Integer numeroPartecipanti = leggiNumeroPartecipanti(aulaSelezionata);
-        if (numeroPartecipanti == null) {
-            return;
+        String partecipantiTesto = vista.getPartecipantiField() != null && vista.getPartecipantiField().getText() != null
+                ? vista.getPartecipantiField().getText().trim()
+                : "";
+        Integer numeroPartecipanti = null;
+        if (!partecipantiTesto.isEmpty()) {
+            numeroPartecipanti = leggiNumeroPartecipanti(partecipantiTesto, aulaSelezionata);
+            if (numeroPartecipanti == null) {
+                return;
+            }
         }
 
         boolean isRicorrente = vista.getRicorrenteRadioButton() != null && vista.getRicorrenteRadioButton().isSelected();
@@ -398,14 +404,11 @@ public class PrenotazioniController {
         return true;
     }
 
-    private Integer leggiNumeroPartecipanti(Aula aulaSelezionata) {
-        if (vista.getPartecipantiField() == null || vista.getPartecipantiField().getText().trim().isEmpty()) {
-            return 0;
-        }
+    private Integer leggiNumeroPartecipanti(String testo, Aula aulaSelezionata) {
         try {
-            int numeroPartecipanti = Integer.parseInt(vista.getPartecipantiField().getText().trim());
-            if (numeroPartecipanti < 0) {
-                mostraErrore("Dato non valido", "Il numero di partecipanti deve essere un intero positivo.");
+            int numeroPartecipanti = Integer.parseInt(testo);
+            if (numeroPartecipanti <= 0) {
+                mostraErrore("Dato non valido", "Il numero di partecipanti attesi deve essere maggiore di zero.");
                 return null;
             }
             if (numeroPartecipanti > aulaSelezionata.getCapienza()) {
@@ -425,7 +428,7 @@ public class PrenotazioniController {
             LocalTime oraFine,
             TipologiaAttivita tipologia,
             String titolo,
-            int numeroPartecipanti,
+            Integer numeroPartecipanti,
             Aula aula,
             Docente docente
     ) {
