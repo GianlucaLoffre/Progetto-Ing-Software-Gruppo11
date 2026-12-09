@@ -145,9 +145,6 @@ public class PrenotazioniController {
         LocalDate data = vista.getDataRicercaPicker().getValue();
         LocalTime oraInizio = vista.getOraInizioRicercaComboBox().getValue();
         LocalTime oraFine = vista.getOraFineRicercaComboBox().getValue();
-        String capienzaStr = vista.getCapienzaMinimaRicercaField() != null
-                ? vista.getCapienzaMinimaRicercaField().getText()
-                : null;
 
         if (data == null || oraInizio == null || oraFine == null) {
             mostraErrore("Dati incompleti", "Selezionare data, ora di inizio e ora di fine per verificare la disponibilità.");
@@ -158,18 +155,9 @@ public class PrenotazioniController {
             return;
         }
 
-        int capienzaMinima = 0;
-        if (capienzaStr != null && !capienzaStr.trim().isEmpty()) {
-            try {
-                capienzaMinima = Integer.parseInt(capienzaStr.trim());
-                if (capienzaMinima < 0) {
-                    mostraErrore("Capienza non valida", "La capienza minima deve essere un numero intero positivo.");
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                mostraErrore("Formato errato", "Inserire un valore numerico valido per la capienza minima.");
-                return;
-            }
+        Integer capienzaMinima = leggiCapienzaMinima();
+        if (capienzaMinima == null) {
+            return;
         }
 
         try {
@@ -180,15 +168,35 @@ public class PrenotazioniController {
             vista.getAulaComboBox().getSelectionModel().clearSelection();
 
             if (auleDisponibili.isEmpty()) {
-                mostraAvviso("Nessuna disponibilità", "Non risultano aule disponibili per la fascia oraria selezionata.");
+                String messaggio = generaMessaggioNessunaDisponibilita(fasciaOraria, capienzaMinima);
+                mostraAvviso("Nessuna disponibilità", messaggio);
             } else {
-                mostraInfo("Ricerca completata", "Trovate " + auleDisponibili.size() + " aule disponibili. Selezionarne una dal menu a tendina.");
+                int count = auleDisponibili.size();
+                String testoAule = count == 1
+                        ? "Trovata 1 aula disponibile"
+                        : "Trovate " + count + " aule disponibili";
+                mostraInfo("Ricerca completata", testoAule + ". Selezionarne una dal menu a tendina.");
             }
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostraErrore("Errore ricerca aule", e.getMessage());
         } catch (Exception e) {
             mostraErrore("Errore di sistema", "Si è verificato un errore inatteso durante la ricerca: " + e.getMessage());
         }
+    }
+
+    private String generaMessaggioNessunaDisponibilita(FasciaOraria fasciaOraria, int capienzaMinima) {
+        if (capienzaMinima > 0) {
+            List<Aula> auleLibereSenzaCapienza = modello.cercaAuleDisponibili(fasciaOraria, 0);
+            if (!auleLibereSenzaCapienza.isEmpty()) {
+                int count = auleLibereSenzaCapienza.size();
+                String verboEAule = count == 1
+                        ? "risulta però 1 aula libera"
+                        : "risultano però " + count + " aule libere";
+                return "Nessuna aula libera nella fascia oraria selezionata dispone di almeno "
+                        + capienzaMinima + " posti (" + verboEAule + " con capienza inferiore).";
+            }
+        }
+        return "Non risultano aule disponibili per la fascia oraria selezionata.";
     }
 
     private void handleTipoPrenotazioneChanged(ActionEvent event) {
@@ -222,6 +230,17 @@ public class PrenotazioniController {
         }
 
         if (!validaFasciaOraria(oraInizio, oraFine)) {
+            return;
+        }
+
+        Integer capienzaMinima = leggiCapienzaMinima();
+        if (capienzaMinima == null) {
+            return;
+        }
+        if (capienzaMinima > aulaSelezionata.getCapienza()) {
+            mostraErrore("Capienza insufficiente",
+                    "L'aula selezionata dispone di " + aulaSelezionata.getCapienza()
+                            + " posti, inferiori ai " + capienzaMinima + " posti minimi richiesti.");
             return;
         }
 
@@ -395,6 +414,27 @@ public class PrenotazioniController {
         return true;
     }
 
+    private Integer leggiCapienzaMinima() {
+        String capienzaStr = vista.getCapienzaMinimaRicercaField() != null
+                && vista.getCapienzaMinimaRicercaField().getText() != null
+                ? vista.getCapienzaMinimaRicercaField().getText().trim()
+                : "";
+        if (capienzaStr.isEmpty()) {
+            return 0;
+        }
+        try {
+            int capienzaMinima = Integer.parseInt(capienzaStr);
+            if (capienzaMinima < 0) {
+                mostraErrore("Capienza non valida", "La capienza minima deve essere un numero intero positivo.");
+                return null;
+            }
+            return capienzaMinima;
+        } catch (NumberFormatException e) {
+            mostraErrore("Formato errato", "Inserire un valore numerico valido per la capienza minima.");
+            return null;
+        }
+    }
+
     private Integer leggiNumeroPartecipanti(String testo, Aula aulaSelezionata) {
         try {
             int numeroPartecipanti = Integer.parseInt(testo);
@@ -403,8 +443,10 @@ public class PrenotazioniController {
                 return null;
             }
             if (numeroPartecipanti > aulaSelezionata.getCapienza()) {
-                mostraAvviso("Attenzione: Capienza superata",
-                        "Il numero di partecipanti attesi (" + numeroPartecipanti + ") supera la capienza dell'aula (" + aulaSelezionata.getCapienza() + ").");
+                mostraErrore("Capienza superata",
+                        "Il numero di partecipanti attesi (" + numeroPartecipanti
+                                + ") supera la capienza dell'aula (" + aulaSelezionata.getCapienza() + " posti).");
+                return null;
             }
             return numeroPartecipanti;
         } catch (NumberFormatException e) {
