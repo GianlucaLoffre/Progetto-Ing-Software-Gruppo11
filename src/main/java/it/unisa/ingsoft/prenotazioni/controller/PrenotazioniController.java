@@ -352,22 +352,26 @@ public class PrenotazioniController {
         LocalDate lunediSettimana = dataRiferimento.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
         LocalDate domenicaSettimana = lunediSettimana.plusDays(6);
 
-        // Conferma esplicita in caso di settimana senza prenotazioni (UC8 - flusso alternativo)
-        boolean settimanaVuota = modello
-                .filtraPrenotazioni(null, aulaSelezionata.getCodiceIdentificativo(), null)
-                .stream()
-                .noneMatch(p -> !p.getData().isBefore(lunediSettimana) && !p.getData().isAfter(domenicaSettimana));
+        try {
+            boolean haPrenotazioniSettimana = modello
+                    .filtraPrenotazioni(null, aulaSelezionata.getCodiceIdentificativo(), null)
+                    .stream()
+                    .anyMatch(p -> !p.getData().isBefore(lunediSettimana) && !p.getData().isAfter(domenicaSettimana));
 
-        if (settimanaVuota) {
-            boolean procedi = mostraConferma(
-                    "Settimana vuota",
-                    "L'aula selezionata non ha alcuna prenotazione nella settimana dal "
-                            + lunediSettimana + " al " + domenicaSettimana
-                            + ".\nVuoi esportare comunque il prospetto settimanale?"
-            );
-            if (!procedi) {
-                return;
+            if (!haPrenotazioniSettimana) {
+                boolean esportaComunque = mostraConferma(
+                        "Nessuna prenotazione nella settimana",
+                        "Non sono presenti prenotazioni per l'aula " + aulaSelezionata.getNome()
+                                + " nella settimana dal " + lunediSettimana + " al " + domenicaSettimana + ".\n"
+                                + "Vuoi esportare comunque un prospetto orario privo di prenotazioni?"
+                );
+                if (!esportaComunque) {
+                    return;
+                }
             }
+        } catch (Exception e) {
+            mostraErrore("Errore verifica prenotazioni", "Impossibile verificare le prenotazioni della settimana: " + e.getMessage());
+            return;
         }
 
         FileChooser fileChooser = new FileChooser();
