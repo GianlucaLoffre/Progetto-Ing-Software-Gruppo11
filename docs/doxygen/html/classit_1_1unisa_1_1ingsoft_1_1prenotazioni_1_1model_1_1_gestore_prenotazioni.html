@@ -121,13 +121,13 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:ae0dc1f32b3bcd9caeb5dc4743f65fa4d" id="r_ae0dc1f32b3bcd9caeb5dc4743f65fa4d"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ae0dc1f32b3bcd9caeb5dc4743f65fa4d">modificaAula</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a> aula)</td></tr>
 <tr class="memdesc:ae0dc1f32b3bcd9caeb5dc4743f65fa4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica i dati anagrafici o operativi di un'aula esistente.  <br /></td></tr>
 <tr class="memitem:a4093a18c13f2c3c649735a17c0a3e8af" id="r_a4093a18c13f2c3c649735a17c0a3e8af"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a4093a18c13f2c3c649735a17c0a3e8af">eliminaAula</a> (String codiceIdentificativo)</td></tr>
-<tr class="memdesc:a4093a18c13f2c3c649735a17c0a3e8af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula dall'anagrafica dipartimentale.  <br /></td></tr>
+<tr class="memdesc:a4093a18c13f2c3c649735a17c0a3e8af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula dall'anagrafica dipartimentale se priva di prenotazioni future.  <br /></td></tr>
 <tr class="memitem:a9fea68dc9f5ab2c8d570e3bedaf2fcab" id="r_a9fea68dc9f5ab2c8d570e3bedaf2fcab"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9fea68dc9f5ab2c8d570e3bedaf2fcab">cercaAulaPerCodice</a> (String codiceIdentificativo)</td></tr>
 <tr class="memdesc:a9fea68dc9f5ab2c8d570e3bedaf2fcab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricerca un'aula a partire dal suo codice identificativo univoco.  <br /></td></tr>
 <tr class="memitem:aadcba7c5aed0ef1d2497e6f59701c7e6" id="r_aadcba7c5aed0ef1d2497e6f59701c7e6"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aadcba7c5aed0ef1d2497e6f59701c7e6">getAule</a> ()</td></tr>
 <tr class="memdesc:aadcba7c5aed0ef1d2497e6f59701c7e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo di tutte le aule censite.  <br /></td></tr>
 <tr class="memitem:a429c1a5b9997f368d87c76b4fd915215" id="r_a429c1a5b9997f368d87c76b4fd915215"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a429c1a5b9997f368d87c76b4fd915215">filtraAulePerNome</a> (String query)</td></tr>
-<tr class="memdesc:a429c1a5b9997f368d87c76b4fd915215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le aule in base a una stringa di ricerca sul nome (case-insensitive).  <br /></td></tr>
+<tr class="memdesc:a429c1a5b9997f368d87c76b4fd915215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le aule in base a una stringa di ricerca sul nome o sul codice (case-insensitive).  <br /></td></tr>
 <tr class="memitem:a3d3fd997828ad9d3bcfb2a4c4cb612df" id="r_a3d3fd997828ad9d3bcfb2a4c4cb612df"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3d3fd997828ad9d3bcfb2a4c4cb612df">cercaAuleDisponibili</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> fasciaOraria, int capienzaMinima)</td></tr>
 <tr class="memdesc:a3d3fd997828ad9d3bcfb2a4c4cb612df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricerca le aule disponibili che risultano agibili, prive di sovrapposizioni e con capienza idonea.  <br /></td></tr>
 <tr class="memitem:aa68d8342eddadf01d504194b4123fc13" id="r_aa68d8342eddadf01d504194b4123fc13"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aa68d8342eddadf01d504194b4123fc13">aggiungiDocente</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
@@ -135,13 +135,13 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:aca616d33fa266ae247e26271a34d16d2" id="r_aca616d33fa266ae247e26271a34d16d2"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aca616d33fa266ae247e26271a34d16d2">modificaDocente</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
 <tr class="memdesc:aca616d33fa266ae247e26271a34d16d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati anagrafici di un docente esistente.  <br /></td></tr>
 <tr class="memitem:af2e6d7eafa4b55ee1bd2b2a68db80630" id="r_af2e6d7eafa4b55ee1bd2b2a68db80630"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#af2e6d7eafa4b55ee1bd2b2a68db80630">eliminaDocente</a> (String email)</td></tr>
-<tr class="memdesc:af2e6d7eafa4b55ee1bd2b2a68db80630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancella un docente dal sistema.  <br /></td></tr>
+<tr class="memdesc:af2e6d7eafa4b55ee1bd2b2a68db80630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancella un docente dal sistema se non è responsabile di prenotazioni future.  <br /></td></tr>
 <tr class="memitem:a7529d8b6fd72f59e721d5dee03e82f27" id="r_a7529d8b6fd72f59e721d5dee03e82f27"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7529d8b6fd72f59e721d5dee03e82f27">cercaDocentePerEmail</a> (String email)</td></tr>
 <tr class="memdesc:a7529d8b6fd72f59e721d5dee03e82f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ricerca un docente tramite il suo indirizzo email istituzionale.  <br /></td></tr>
 <tr class="memitem:a96f0b452afecdebff8cb5fa45cc3586d" id="r_a96f0b452afecdebff8cb5fa45cc3586d"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a96f0b452afecdebff8cb5fa45cc3586d">getDocenti</a> ()</td></tr>
-<tr class="memdesc:a96f0b452afecdebff8cb5fa45cc3586d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco di tutti i docenti registrati.  <br /></td></tr>
+<tr class="memdesc:a96f0b452afecdebff8cb5fa45cc3586d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco di tutti i docenti registrati ordinati alfabeticamente per cognome e nome (FI2.4).  <br /></td></tr>
 <tr class="memitem:ac977bd9b156c283ffbd2feb05789efd2" id="r_ac977bd9b156c283ffbd2feb05789efd2"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac977bd9b156c283ffbd2feb05789efd2">filtraDocentiPerNominativo</a> (String query)</td></tr>
-<tr class="memdesc:ac977bd9b156c283ffbd2feb05789efd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra l'elenco dei docenti per cognome o nome.  <br /></td></tr>
+<tr class="memdesc:ac977bd9b156c283ffbd2feb05789efd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra l'elenco dei docenti per cognome, nome o email istituzionale (case-insensitive).  <br /></td></tr>
 <tr class="memitem:a133c9a0b4946bd7e2968bf2e565c2340" id="r_a133c9a0b4946bd7e2968bf2e565c2340"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a133c9a0b4946bd7e2968bf2e565c2340">inserisciPrenotazioneSingola</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
 <tr class="memdesc:a133c9a0b4946bd7e2968bf2e565c2340"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una prenotazione singola verificando agibilità dell'aula e assenza di conflitti temporali.  <br /></td></tr>
 <tr class="memitem:a09fca0ccecb8fbebd7f8fde0798e97c3" id="r_a09fca0ccecb8fbebd7f8fde0798e97c3"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a09fca0ccecb8fbebd7f8fde0798e97c3">inserisciPrenotazioneRicorrente</a> (<a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazioneBase, LocalDate dataFine)</td></tr>
@@ -153,7 +153,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a1e5683f97a8fc30665952843c62e76d5" id="r_a1e5683f97a8fc30665952843c62e76d5"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a1e5683f97a8fc30665952843c62e76d5">eliminaPrenotazioniFutureSerie</a> (String idSerie, LocalDate aPartireDa)</td></tr>
 <tr class="memdesc:a1e5683f97a8fc30665952843c62e76d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina le sole occorrenze future di una serie ricorrente a partire da una data specificata.  <br /></td></tr>
 <tr class="memitem:a7013db4e14a791c561f16bab83e3e12e" id="r_a7013db4e14a791c561f16bab83e3e12e"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7013db4e14a791c561f16bab83e3e12e">getPrenotazioni</a> ()</td></tr>
-<tr class="memdesc:a7013db4e14a791c561f16bab83e3e12e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco di tutte le prenotazioni attive nel sistema.  <br /></td></tr>
+<tr class="memdesc:a7013db4e14a791c561f16bab83e3e12e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco di tutte le prenotazioni ordinate cronologicamente per data e ora (FI3.7).  <br /></td></tr>
 <tr class="memitem:a83f12344ab10d5daf71d48feb9ab9f97" id="r_a83f12344ab10d5daf71d48feb9ab9f97"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a83f12344ab10d5daf71d48feb9ab9f97">filtraPrenotazioni</a> (LocalDate data, String codiceAula, String emailDocente)</td></tr>
 <tr class="memdesc:a83f12344ab10d5daf71d48feb9ab9f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le prenotazioni applicando una combinazione facoltativa di criteri (data, aula, docente).  <br /></td></tr>
 <tr class="memitem:abfab7906f96608bca13759f380a1e778" id="r_abfab7906f96608bca13759f380a1e778"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#abfab7906f96608bca13759f380a1e778">verificaSovrapposizione</a> (String codiceAula, <a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_fascia_oraria.html">FasciaOraria</a> fasciaOraria, String idPrenotazioneEsclusa)</td></tr>
@@ -216,7 +216,8 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inserisce una nuova aula nell'anagrafica del dipartimento. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>L'oggetto aula non deve essere nullo e il suo codice identificativo non deve essere già presente nel registro. </dd></dl>
+<p>Verifica l'univocità del codice identificativo e l'assenza di un'altra aula con la stessa denominazione all'interno del medesimo edificio (FI1.1, ED1).</p>
+<dl class="section pre"><dt>Precondizione</dt><dd>L'oggetto aula non deve essere nullo, il codice identificativo non deve essere già presente e non deve esistere un'aula con lo stesso nome nello stesso edificio. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>L'aula viene registrata nel sistema e i dati vengono sincronizzati su archivio.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
@@ -224,7 +225,7 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se l'inserimento ha successo, false se esiste già un'aula con il medesimo codice identificativo. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se l'inserimento ha successo, false se il codice è duplicato o se esiste già un'aula con lo stesso nome nel medesimo edificio. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a5b32e8c3d80ccf254ffa757d0aab6f86">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -338,7 +339,7 @@ Membri pubblici</h2></td></tr>
 
 <p>Ricerca le aule disponibili che risultano agibili, prive di sovrapposizioni e con capienza idonea. </p>
 <p>Seleziona tutte le aule che soddisfano contemporaneamente i seguenti requisiti:</p><ul>
-<li>stato operativo AGIBILE;</li>
+<li>stato operativo DISPONIBILE;</li>
 <li>capienza maggiore o uguale a quella minima richiesta;</li>
 <li>nessuna prenotazione attiva concomitante nell'intervallo specificato da fasciaOraria.</li>
 </ul>
@@ -399,16 +400,17 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove un'aula dall'anagrafica dipartimentale. </p>
+<p>Rimuove un'aula dall'anagrafica dipartimentale se priva di prenotazioni future. </p>
+<p>Mantiene congelati i riferimenti storici dell'aula nelle eventuali prenotazioni passate (FI1.3, ED4).</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>Il codiceIdentificativo deve essere non nullo e corrispondere a un'aula censita. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'aula viene rimossa dall'elenco attivo; le prenotazioni pregresse vengono gestite o invalidate coerentemente.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se non esistono prenotazioni odierne o future, l'aula viene rimossa dal catalogo attivo e lo stato viene salvato su disco.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">codiceIdentificativo</td><td>Il codice univoco dell'aula da rimuovere. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se l'aula è stata eliminata, false se non è stata trovata. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se l'aula è stata eliminata, false se non esiste o se ha prenotazioni future. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#ae35b286545723f17dea26ec6232fe18f">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -429,14 +431,15 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cancella un docente dal sistema. </p>
+<p>Cancella un docente dal sistema se non è responsabile di prenotazioni future. </p>
+<p>Mantiene congelati i riferimenti del docente nelle eventuali prenotazioni passate (FI2.3, ED4).</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>Indirizzo email istituzionale del docente da eliminare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se il docente è stato eliminato con successo, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se il docente è stato eliminato con successo, false se non esiste o ha prenotazioni future. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a2a78b859071b42fd4c7a1c9ca106d3c8">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -600,14 +603,14 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Filtra le aule in base a una stringa di ricerca sul nome (case-insensitive). </p>
+<p>Filtra le aule in base a una stringa di ricerca sul nome o sul codice (case-insensitive). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">query</td><td>Sottostringa di ricerca; se nulla o vuota restituisce tutte le aule. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule la cui denominazione contiene la query specificata. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule il cui nome o codice identificativo contiene la query specificata. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a55fd9ad65dd837bd33714fd86f0a9272">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -628,14 +631,14 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Filtra l'elenco dei docenti per cognome o nome. </p>
+<p>Filtra l'elenco dei docenti per cognome, nome o email istituzionale (case-insensitive). </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">query</td><td>Sottostringa di ricerca; se vuota o nulla restituisce tutti i docenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">query</td><td>Sottostringa di ricerca; se vuota o nulla restituisce tutti i docenti ordinati. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti il cui nominativo contiene il pattern specificato. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti il cui nominativo o indirizzo email contiene il pattern specificato. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a3faece9e4d6ddaa4d3c7a3cd1a6eb959">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -674,7 +677,7 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni che soddisfano tutti i criteri non nulli forniti. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni che soddisfano tutti i criteri non nulli forniti, ordinate cronologicamente. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a0c8e92e8d8b01fbaebb4761e43984639">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -696,7 +699,7 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce l'elenco completo di tutte le aule censite. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Una lista di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a></code>. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Una lista non modificabile di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_aula.html">Aula</a></code>. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#aaa7d2aa93de0f4a5be22439ebcf1dad3">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -717,8 +720,8 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'elenco di tutti i docenti registrati. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Una lista di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a></code>. </dd></dl>
+<p>Restituisce l'elenco di tutti i docenti registrati ordinati alfabeticamente per cognome e nome (FI2.4). </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Una lista non modificabile e ordinata di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_docente.html">Docente</a></code>. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#abbf7a72c821620b8bb24d4c5033ad988">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -739,8 +742,8 @@ Membri pubblici</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'elenco di tutte le prenotazioni attive nel sistema. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Una lista di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a></code>. </dd></dl>
+<p>Restituisce l'elenco di tutte le prenotazioni ordinate cronologicamente per data e ora (FI3.7). </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Una lista non modificabile e ordinata di oggetti <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a></code>. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a0520756a5b59642c16b9f6dc32ebb4a8">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 
@@ -779,7 +782,7 @@ Membri pubblici</h2></td></tr>
 <dl class="section return"><dt>Restituisce</dt><dd>Lista di tutte le istanze di <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_prenotazione.html">Prenotazione</a></code> effettivamente create e registrate. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>Se dataFine precede la data iniziale o se si riscontrano conflitti insanabili. </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se dataFine non è successiva alla data iniziale o se si riscontrano conflitti. </td></tr>
   </table>
   </dd>
 </dl>
@@ -842,6 +845,7 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Modifica i dati anagrafici o operativi di un'aula esistente. </p>
+<p>Verifica che l'eventuale nuovo nome non sia già assegnato a un'altra aula nello stesso edificio (FI1.2, ED1).</p>
 <dl class="section pre"><dt>Precondizione</dt><dd>L'aula specificata deve esistere nel registro (stesso codice identificativo). </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I campi modificabili (nome, edificio, piano, capienza, stato, dotazioni) vengono aggiornati e salvati su disco.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
@@ -850,7 +854,7 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se la modifica ha successo, false se l'aula non è stata trovata. </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se la modifica ha successo, false se l'aula non è stata trovata o se viola il vincolo nome/edificio. </dd></dl>
 
 <p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1model_1_1_servizio_dipartimento.html#a849b6e8c5f6980f7ae2379b0c0b966d4">it.unisa.ingsoft.prenotazioni.model.ServizioDipartimento</a>.</p>
 

@@ -118,18 +118,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazioni_
 <code>import it.unisa.ingsoft.prenotazioni.model.Docente;</code><br />
 <code>import it.unisa.ingsoft.prenotazioni.model.Prenotazione;</code><br />
 <code>import it.unisa.ingsoft.prenotazioni.model.TipologiaAttivita;</code><br />
+<code>import javafx.beans.property.SimpleObjectProperty;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.geometry.Insets;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.control.*;</code><br />
+<code>import javafx.scene.effect.DropShadow;</code><br />
+<code>import javafx.scene.layout.*;</code><br />
+<code>import javafx.scene.paint.Color;</code><br />
+<code>import javafx.util.StringConverter;</code><br />
 <code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalTime;</code><br />
-<code>import javafx.scene.Parent;</code><br />
-<code>import javafx.scene.control.Button;</code><br />
-<code>import javafx.scene.control.ComboBox;</code><br />
-<code>import javafx.scene.control.DatePicker;</code><br />
-<code>import javafx.scene.control.RadioButton;</code><br />
-<code>import javafx.scene.control.TableColumn;</code><br />
-<code>import javafx.scene.control.TableView;</code><br />
-<code>import javafx.scene.control.TextField;</code><br />
-<code>import javafx.scene.control.ToggleGroup;</code><br />
-<code>import javafx.scene.layout.BorderPane;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.List;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

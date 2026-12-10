@@ -143,13 +143,13 @@ Membri pubblici statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Fase di inizializzazione dell'applicazione prima della visualizzazione della GUI. </p>
-<p>Viene invocato dal runtime JavaFX prima di <code><a class="el" href="#acf97ffed4defc360bd6eefb03d8dad40">start(Stage)</a></code>. Inizializza l'ambiente, istanzia il DAO, il modello di business e tenta il caricamento iniziale dello stato persistente dei dati da disco.</p>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">Exception</td><td>Se si verificano errori irreversibili durante l'inizializzazione o il caricamento dati. </td></tr>
   </table>
   </dd>
 </dl>
+<p>Viene invocato dal runtime JavaFX prima di <code><a class="el" href="#acf97ffed4defc360bd6eefb03d8dad40">start(Stage)</a></code>. Inizializza l'ambiente, istanzia il DAO, il modello di business e tenta il caricamento iniziale dello stato persistente dei dati da disco. </p>
 
 </div>
 </div>
@@ -177,8 +177,7 @@ Membri pubblici statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Metodo principale di avvio dell'applicazione Java standard. </p>
-<p>Inoltra l'esecuzione al framework JavaFX mediante il metodo <code><a class="el" href="">launch(String...)</a></code>.</p>
-<dl class="params"><dt>Parametri</dt><dd>
+<p>Inoltra l'esecuzione al framework JavaFX mediante il metodo <code><a class="el" href="">launch(String...)</a></code>. </p><dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Eventuali argomenti da riga di comando. </td></tr>
   </table>
@@ -203,16 +202,15 @@ Membri pubblici statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Punto di ingresso principale per l'interfaccia grafica JavaFX. </p>
-<p>Inizializza le viste, i controller, costruisce la finestra principale con il layout a schede (TabPane) e mostra lo stage primario all'operatore.</p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">primaryStage</td><td>Il contenitore grafico primario fornito dalla piattaforma JavaFX. </td></tr>
-  </table>
-  </dd>
-</dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">Exception</td><td>Se si verificano eccezioni durante la costruzione della scena grafica. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Inizializza le viste, i controller, costruisce la finestra principale con il layout a schede (TabPane) e mostra lo stage primario all'operatore. </p><dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">primaryStage</td><td>Il contenitore grafico primario fornito dalla piattaforma JavaFX. </td></tr>
   </table>
   </dd>
 </dl>
@@ -235,13 +233,13 @@ Membri pubblici statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Gestione della fase di arresto dell'applicazione. </p>
-<p>Viene invocato automaticamente dal framework alla chiusura dell'interfaccia grafica. Ha la responsabilità di invocare la persistenza finale dei dati per garantirne l'integrità prima della terminazione del processo.</p>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">Exception</td><td>Se si verificano errori durante le operazioni di chiusura o salvataggio. </td></tr>
   </table>
   </dd>
 </dl>
+<p>Viene invocato automaticamente dal framework alla chiusura dell'interfaccia grafica. Ha la responsabilità di invocare la persistenza finale dei dati per garantirne l'integrità prima della terminazione del processo. </p>
 
 </div>
 </div>

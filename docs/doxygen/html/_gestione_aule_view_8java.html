@@ -115,15 +115,35 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestione_aule
 <p>Componente grafico (View) per la gestione dell'anagrafica delle aule dipartimentali.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import it.unisa.ingsoft.prenotazioni.model.Aula;</code><br />
+<code>import it.unisa.ingsoft.prenotazioni.model.Dotazioni;</code><br />
 <code>import it.unisa.ingsoft.prenotazioni.model.StatoAula;</code><br />
+<code>import javafx.beans.property.SimpleObjectProperty;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.geometry.Insets;</code><br />
+<code>import javafx.geometry.Orientation;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
 <code>import javafx.scene.Parent;</code><br />
 <code>import javafx.scene.control.Button;</code><br />
 <code>import javafx.scene.control.CheckBox;</code><br />
 <code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.Separator;</code><br />
+<code>import javafx.scene.control.TableCell;</code><br />
 <code>import javafx.scene.control.TableColumn;</code><br />
 <code>import javafx.scene.control.TableView;</code><br />
 <code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.effect.DropShadow;</code><br />
 <code>import javafx.scene.layout.BorderPane;</code><br />
+<code>import javafx.scene.layout.ColumnConstraints;</code><br />
+<code>import javafx.scene.layout.GridPane;</code><br />
+<code>import javafx.scene.layout.HBox;</code><br />
+<code>import javafx.scene.layout.Priority;</code><br />
+<code>import javafx.scene.layout.Region;</code><br />
+<code>import javafx.scene.layout.VBox;</code><br />
+<code>import javafx.scene.paint.Color;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Set;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

@@ -115,12 +115,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestione_doce
 <p>Componente grafico (View) per la gestione dell'anagrafica dei docenti.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import it.unisa.ingsoft.prenotazioni.model.Docente;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.geometry.Insets;</code><br />
+<code>import javafx.geometry.Pos;</code><br />
 <code>import javafx.scene.Parent;</code><br />
-<code>import javafx.scene.control.Button;</code><br />
-<code>import javafx.scene.control.TableColumn;</code><br />
-<code>import javafx.scene.control.TableView;</code><br />
-<code>import javafx.scene.control.TextField;</code><br />
-<code>import javafx.scene.layout.BorderPane;</code><br />
+<code>import javafx.scene.control.*;</code><br />
+<code>import javafx.scene.effect.DropShadow;</code><br />
+<code>import javafx.scene.layout.*;</code><br />
+<code>import javafx.scene.paint.Color;</code><br />
+<code>import java.util.List;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
@@ -132,7 +135,7 @@ Package</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Componente grafico (View) per la gestione dell'anagrafica dei docenti. </p>
-<p>Questa classe realizza la vista JavaFX preposta alla visualizzazione tabellare, all'inserimento, alla modifica, all'eliminazione e al filtraggio per nominativo dei docenti. In conformità al pattern architetturale MVC, la classe incapsula i componenti grafici ed espone i relativi metodi getter pubblici verso <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1controller_1_1_gestione_docenti_controller.html">it.unisa.ingsoft.prenotazioni.controller.GestioneDocentiController</a></code>, consentendo la registrazione degli ascoltatori degli eventi e la sincronizzazione dei dati senza introdurre accoppiamento con la logica di business.</p>
+<p>Questa classe realizza la vista JavaFX preposta alla visualizzazione tabellare, all'inserimento, alla modifica, all'eliminazione e al filtraggio dei docenti. Espone metodi di facciata e getter pubblici verso <code><a class="el" href="classit_1_1unisa_1_1ingsoft_1_1prenotazioni_1_1controller_1_1_gestione_docenti_controller.html">it.unisa.ingsoft.prenotazioni.controller.GestioneDocentiController</a></code>, mantenendo la vista disaccoppiata dalla logica di business.</p>
 <dl class="section author"><dt>Autore</dt><dd>Gruppo 11 </dd></dl>
 <dl class="section version"><dt>Versione</dt><dd>1.0 </dd></dl>
 </div></div><!-- contents -->

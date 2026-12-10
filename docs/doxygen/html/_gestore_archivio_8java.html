@@ -118,10 +118,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestore_archi
 <code>import it.unisa.ingsoft.prenotazioni.model.Aula;</code><br />
 <code>import it.unisa.ingsoft.prenotazioni.model.Docente;</code><br />
 <code>import it.unisa.ingsoft.prenotazioni.model.Prenotazione;</code><br />
+<code>import java.io.BufferedInputStream;</code><br />
+<code>import java.io.BufferedOutputStream;</code><br />
+<code>import java.io.BufferedWriter;</code><br />
 <code>import java.io.File;</code><br />
+<code>import java.io.FileInputStream;</code><br />
+<code>import java.io.FileOutputStream;</code><br />
+<code>import java.io.FileWriter;</code><br />
 <code>import java.io.IOException;</code><br />
+<code>import java.io.ObjectInputStream;</code><br />
+<code>import java.io.ObjectOutputStream;</code><br />
+<code>import java.nio.charset.StandardCharsets;</code><br />
+<code>import java.nio.file.Files;</code><br />
+<code>import java.nio.file.StandardCopyOption;</code><br />
+<code>import java.time.DayOfWeek;</code><br />
 <code>import java.time.LocalDate;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.Comparator;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Objects;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
