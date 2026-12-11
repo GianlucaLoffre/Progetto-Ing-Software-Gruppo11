@@ -427,7 +427,7 @@ public class GestioneAuleController {
     /**
      * @brief Visualizza una finestra modale di dialogo (Alert) per la segnalazione di errori o violazione di vincoli.
      *
-     * @param[in] Titolo della finestra di dialogo.
+     * @param[in] titolo Titolo della finestra di dialogo.
      * @param[in] messaggio Testo descrittivo del problema riscontrato.
      */
     private void mostraErrore(String titolo, String messaggio) {
@@ -441,7 +441,7 @@ public class GestioneAuleController {
     /**
      * @brief Visualizza una finestra modale di dialogo (Alert) per notificare il successo di un'operazione all'operatore.
      *
-     * @param[in] Titolo della finestra informativa.
+     * @param[in] titolo Titolo della finestra informativa.
      * @param[in] messaggio Testo di conferma dell'avvenuta esecuzione.
      */
     private void mostraConferma(String titolo, String messaggio) {

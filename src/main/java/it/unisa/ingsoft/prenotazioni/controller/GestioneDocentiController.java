@@ -39,11 +39,16 @@ public class GestioneDocentiController {
         this.modello = Objects.requireNonNull(modello, "Il modello non può essere nullo.");
         this.vista = Objects.requireNonNull(vista, "La vista non può essere nulla.");
     }
-
+    /**
+     * @brief Restituisce la vista grafica gestita dal controller.
+     * @return L'istanza di {@link GestioneDocentiView}.
+     */
     public GestioneDocentiView getVista() {
         return vista;
     }
-
+    /**
+     * @brief Inizializza il controller configurando i listener degli eventi e popolando la tabella dei docenti.
+     */
     public void initController() {
         setupEventHandlers();
         aggiornaTabella();

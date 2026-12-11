@@ -51,10 +51,18 @@ public class GestioneDocentiView {
     private Button eliminaButton;
     private Button pulisciButton;
 
+    /**
+     * @brief Costruttore di default della vista GestioneDocentiView.
+     *
+     * Inizializza e dispone tutti i componenti grafici JavaFX della schermata docenti.
+     */
     public GestioneDocentiView() {
         creaInterfaccia();
     }
-
+    /**
+     * @brief Restituisce il nodo radice del layout grafico della vista.
+     * @return Il contenitore {@link Parent} radice della schermata.
+     */
     public Parent getRoot() {
         return root;
     }
@@ -214,12 +222,22 @@ public class GestioneDocentiView {
         return shadow;
     }
 
+    // --- Metodi di utilità per il controller ---
+
     // --- Metodi di facciata per ridurre l'accoppiamento verso i widget interni ---
 
+    /**
+     * @brief Restituisce il docente attualmente selezionato nella tabella.
+     * @return L'istanza di {@link Docente} selezionata, oppure null se nessuna riga è selezionata.
+     */
     public Docente getDocenteSelezionato() {
         return tabellaDocenti != null ? tabellaDocenti.getSelectionModel().getSelectedItem() : null;
     }
 
+    /**
+     * @brief Aggiorna l'elenco dei docenti visualizzati nella tabella.
+     * @param[in] docenti Lista aggiornata di {@link Docente} da mostrare a video.
+     */
     public void aggiornaTabellaDocenti(List<Docente> docenti) {
         if (tabellaDocenti == null) {
             return;
@@ -231,12 +249,19 @@ public class GestioneDocentiView {
         tabellaDocenti.getSelectionModel().clearSelection();
     }
 
+    /**
+     * @brief Azzera la selezione corrente nella tabella dei docenti.
+     */
     public void deselezionaTabella() {
         if (tabellaDocenti != null) {
             tabellaDocenti.getSelectionModel().clearSelection();
         }
     }
 
+    /**
+     * @brief Popola i campi del form con i dati del docente selezionato, bloccando la modifica dell'email.
+     * @param[in] docente L'istanza di {@link Docente} da caricare nel modulo.
+     */
     public void popolaForm(Docente docente) {
         if (docente == null) {
             pulisciForm();
@@ -250,6 +275,9 @@ public class GestioneDocentiView {
         nomeField.setText(docente.getNome());
     }
 
+    /**
+     * @brief Svuota tutti i campi di input del form e riabilita il campo email.
+     */
     public void pulisciForm() {
         emailField.clear();
         emailField.setEditable(true);
@@ -261,38 +289,47 @@ public class GestioneDocentiView {
 
     // --- Getter dei componenti grafici ---
 
+    /** @brief Restituisce la tabella dell'elenco docenti. @return Controllo {@link TableView}. */
     public TableView<Docente> getTabellaDocenti() {
         return tabellaDocenti;
     }
 
+    /** @brief Restituisce il campo di testo per l'email istituzionale. @return Controllo {@link TextField}. */
     public TextField getEmailField() {
         return emailField;
     }
 
+    /** @brief Restituisce il campo di testo per il cognome del docente. @return Controllo {@link TextField}. */
     public TextField getCognomeField() {
         return cognomeField;
     }
 
+    /** @brief Restituisce il campo di testo per il nome del docente. @return Controllo {@link TextField}. */
     public TextField getNomeField() {
         return nomeField;
     }
 
+    /** @brief Restituisce il campo di testo per il filtro di ricerca. @return Controllo {@link TextField}. */
     public TextField getFiltroField() {
         return filtroField;
     }
 
+    /** @brief Restituisce il pulsante di inserimento docente. @return Controllo {@link Button}. */
     public Button getInserisciButton() {
         return inserisciButton;
     }
 
+    /** @brief Restituisce il pulsante di modifica docente. @return Controllo {@link Button}. */
     public Button getModificaButton() {
         return modificaButton;
     }
 
+    /** @brief Restituisce il pulsante di eliminazione docente. @return Controllo {@link Button}. */
     public Button getEliminaButton() {
         return eliminaButton;
     }
 
+    /** @brief Restituisce il pulsante di pulizia dei campi del form. @return Controllo {@link Button}. */
     public Button getPulisciButton() {
         return pulisciButton;
     }

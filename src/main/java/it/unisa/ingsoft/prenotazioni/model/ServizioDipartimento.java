@@ -252,7 +252,7 @@ public interface ServizioDipartimento {
      * @brief Esporta il prospetto orario settimanale delle prenotazioni di un'aula in un file di testo (.txt).
      *
      * @pre aula, lunediSettimana e fileDestinazione non devono essere nulli.
-     * @post Viene generato un file di testo leggibile contenente le attività della settimana da lunedì a sabato.
+     * @post Viene generato un file di testo leggibile contenente le attività della settimana da lunedì a domenica.
      *
      * @param[in] aula L'aula di cui redigere l'orario settimanale.
      * @param[in] lunediSettimana Data del lunedì iniziale della settimana di riferimento.
