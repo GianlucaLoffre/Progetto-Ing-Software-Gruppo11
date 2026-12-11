@@ -150,8 +150,9 @@ public class GestoreArchivio implements ArchivioDAO {
 
         File fileTemporaneo = new File(fileArchivio.getAbsolutePath() + SUFFISSO_TEMP);
 
-        try (ObjectOutputStream oos = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(fileTemporaneo)))) {
+        try (FileOutputStream fos = new FileOutputStream(fileTemporaneo);
+             BufferedOutputStream bos = new BufferedOutputStream(fos);
+             ObjectOutputStream oos = new ObjectOutputStream(bos)) {
             oos.writeObject(new ArrayList<>(aule));
             oos.writeObject(new ArrayList<>(docenti));
             oos.writeObject(new ArrayList<>(prenotazioni));
@@ -254,8 +255,9 @@ public class GestoreArchivio implements ArchivioDAO {
         if (!fileArchivio.exists()) {
             return null;
         }
-        try (ObjectInputStream ois = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(fileArchivio)))) {
+        try (FileInputStream fis = new FileInputStream(fileArchivio);
+             BufferedInputStream bis = new BufferedInputStream(fis);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
             List<Aula> aule = (List<Aula>) ois.readObject();
             List<Docente> docenti = (List<Docente>) ois.readObject();
             List<Prenotazione> prenotazioni = (List<Prenotazione>) ois.readObject();
