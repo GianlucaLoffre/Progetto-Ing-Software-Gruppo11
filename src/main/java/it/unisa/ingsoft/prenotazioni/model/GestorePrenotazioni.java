@@ -632,6 +632,17 @@ public class GestorePrenotazioni implements ServizioDipartimento {
         this.aule = (auleCaricate != null) ? new ArrayList<>(auleCaricate) : new ArrayList<>();
         this.docenti = (docentiCaricati != null) ? new ArrayList<>(docentiCaricati) : new ArrayList<>();
         this.prenotazioni = (prenotazioniCaricate != null) ? new ArrayList<>(prenotazioniCaricate) : new ArrayList<>();
+
+        for (Prenotazione p : this.prenotazioni) {
+            Aula aulaAttiva = cercaAulaPerCodice(p.getAula().getCodiceIdentificativo());
+            if (aulaAttiva != null) {
+                p.setAula(aulaAttiva);
+            }
+            Docente docenteAttivo = cercaDocentePerEmail(p.getDocente().getEmail());
+            if (docenteAttivo != null) {
+                p.setDocente(docenteAttivo);
+            }
+        }
     }
 
     /**
