@@ -155,10 +155,10 @@ public class GestioneDocentiView {
         Region spaziatore = new Region();
         HBox.setHgrow(spaziatore, Priority.ALWAYS);
 
-        Label labelFiltro = new Label("Cerca per Nominativo:");
+        Label labelFiltro = new Label("Cerca per Nominativo o e-mail:");
         labelFiltro.setStyle("-fx-font-weight: bold; -fx-text-fill: #334155;");
 
-        filtroField = creaTextField("Digita cognome o nome...");
+        filtroField = creaTextField("Digita cognome, nome o e-mail...");
         filtroField.setPrefWidth(260);
 
         HBox barraRicerca = new HBox(10, titoloRegistro, spaziatore, labelFiltro, filtroField);
